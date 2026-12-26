@@ -7,35 +7,29 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
         body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
-        
-        /* Navbar */
         nav { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1100px; margin: auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-        .logo { font-size: 22px; font-weight: bold; color: #1e3a8a; text-decoration: none; }
+        .nav-container { max-width: 1100px; margin: auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 20px; font-weight: bold; color: #1e3a8a; text-decoration: none; }
         .logo span { color: #f97316; }
-        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-right { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+        .nav-links { display: flex; gap: 18px; align-items: center; }
         .nav-links a { text-decoration: none; color: #334155; font-weight: 600; font-size: 15px; }
-        .nav-links a:hover { color: #1e3a8a; }
-        .btn-nav { background: #f97316; color: #fff !important; padding: 8px 18px; border-radius: 25px; }
-        .btn-nav:hover { background: #ea580c; }
-
-        /* Hero Section */
-        .hero { background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%); color: white; padding: 120px 20px 70px; text-align: center; }
-        .hero-badge { background: #f97316; color: white; padding: 5px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; text-transform: uppercase; display: inline-block; margin-bottom: 15px; }
-        .hero h1 { font-size: 38px; margin-bottom: 15px; line-height: 1.2; }
+        .btn-nav { background: #f97316; color: #fff !important; padding: 7px 16px; border-radius: 25px; }
+        .lang-switch { display: flex; background: #e2e8f0; border-radius: 20px; padding: 3px; }
+        .lang-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 18px; font-size: 13px; font-weight: bold; cursor: pointer; color: #475569; }
+        .lang-btn.active { background: #1e3a8a; color: #ffffff; }
+        .hero { background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%); color: white; padding: 125px 20px 70px; text-align: center; }
+        .hero-badge { background: #f97316; color: white; padding: 5px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
+        .hero h1 { font-size: 36px; margin-bottom: 15px; line-height: 1.3; }
         .hero h1 span { color: #facc15; }
         .hero p { font-size: 18px; color: #dbeafe; max-width: 700px; margin: 0 auto 30px; }
         .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-        .btn-primary { background: #facc15; color: #1e3a8a; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; }
-        .btn-secondary { border: 2px solid white; color: white; padding: 10px 26px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; }
-
-        /* General Sections */
+        .btn-primary { background: #facc15; color: #1e3a8a; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; }
+        .btn-secondary { border: 2px solid white; color: white; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; }
         section { padding: 70px 20px; max-width: 1100px; margin: auto; }
-        .section-title { text-align: center; margin-bottom: 45px; }
-        .section-title h2 { font-size: 32px; color: #1e3a8a; margin-bottom: 10px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 30px; color: #1e3a8a; margin-bottom: 10px; }
         .underline { width: 70px; height: 4px; background: #f97316; margin: auto; border-radius: 2px; }
-
-        /* About & Academics Grid */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
         .card-yellow { border-top: 5px solid #facc15; }
@@ -44,109 +38,97 @@
         .card ul { list-style: none; margin-top: 15px; }
         .card ul li { padding: 6px 0; color: #475569; font-weight: 500; }
         .card ul li::before { content: "✔ "; color: #16a34a; font-weight: bold; }
-
-        /* Gallery */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
         .photo-box { background: #e2e8f0; height: 220px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; font-weight: bold; border: 2px dashed #94a3b8; text-align: center; padding: 15px; overflow: hidden; }
         .photo-box img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* Enquiry Form */
         .form-container { background: white; max-width: 650px; margin: auto; padding: 35px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
         .form-group { margin-bottom: 18px; }
         .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #334155; font-size: 14px; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
         .btn-submit { width: 100%; background: #16a34a; color: white; border: none; padding: 14px; font-size: 17px; font-weight: bold; border-radius: 8px; cursor: pointer; }
-        .btn-submit:hover { background: #15803d; }
-
-        /* Footer & WhatsApp */
         footer { background: #0f172a; color: white; text-align: center; padding: 35px 20px; margin-top: 40px; }
         .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25d366; color: white; padding: 14px 22px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000; font-size: 16px; }
-        .whatsapp-float:hover { background: #1ebe5d; }
-
-        @media (max-width: 600px) {
-            .nav-links { display: none; }
-            .hero h1 { font-size: 28px; }
-        }
+        @media (max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 26px; } }
     </style>
 </head>
 <body>
-    <!-- Navbar -->
     <nav>
         <div class="nav-container">
             <a href="#home" class="logo">🎓 Shivansh <span>Academy</span></a>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#academics">Academics</a>
-                <a href="#gallery">Gallery</a>
-                <a href="#enquiry" class="btn-nav">Enquire Now</a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#home" data-en="Home" data-mr="मुख्य पान">Home</a>
+                    <a href="#about" data-en="About" data-mr="आमच्याबद्दल">About</a>
+                    <a href="#academics" data-en="Academics" data-mr="शैक्षणिक">Academics</a>
+                    <a href="#gallery" data-en="Gallery" data-mr="गॅलरी">Gallery</a>
+                    <a href="#enquiry" class="btn-nav" data-en="Enquire Now" data-mr="चौकशी करा">Enquire Now</a>
+                </div>
+                <div class="lang-switch">
+                    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+                    <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मराठी</button>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <div id="home" class="hero">
-        <span class="hero-badge">Admissions Open 2026-27</span>
-        <h1>Shivansh Junior School & <span>Coaching Classes</span></h1>
-        <p>Shaping Young Minds for a Brighter Tomorrow. Joyful pre-primary education and result-oriented coaching classes with personal attention.</p>
+        <span class="hero-badge" data-en="Admissions Open 2026-27" data-mr="प्रवेश सुरू २०२६-२७">Admissions Open 2026-27</span>
+        <h1 data-en="Shivansh Junior School & <span>Coaching Classes</span>" data-mr="शिवांश ज्युनिअर स्कूल आणि <span>कोचिंग क्लासेस</span>">Shivansh Junior School & <span>Coaching Classes</span></h1>
+        <p data-en="Shaping Young Minds for a Brighter Tomorrow. Joyful pre-primary education and result-oriented coaching classes." data-mr="उज्ज्वल भविष्यासाठी विद्यार्थ्यांची भक्कम जडणघडण. खेळातून आनंददायी शिक्षण आणि उत्तम निकालाची परंपरा असणारे कोचिंग क्लासेस.">Shaping Young Minds for a Brighter Tomorrow. Joyful pre-primary education and result-oriented coaching classes.</p>
         <div class="hero-btns">
-            <a href="#enquiry" class="btn-primary">Apply for Admission</a>
-            <a href="#academics" class="btn-secondary">Explore Courses</a>
+            <a href="#enquiry" class="btn-primary" data-en="Apply for Admission" data-mr="प्रवेशासाठी अर्ज करा">Apply for Admission</a>
+            <a href="#academics" class="btn-secondary" data-en="Explore Courses" data-mr="कोर्सेस पहा">Explore Courses</a>
         </div>
     </div>
 
-    <!-- About Section -->
     <section id="about">
         <div class="section-title">
-            <h2>About Our Institution</h2>
+            <h2 data-en="About Our Institution" data-mr="आमच्या संस्थेबद्दल">About Our Institution</h2>
             <div class="underline"></div>
         </div>
         <div class="card">
-            <h3>Nurturing Curiosity & Academic Excellence</h3>
-            <p style="color: #475569; margin-bottom: 15px;">We provide a safe, joyful, and stimulating environment for Junior School kids while building a strong academic foundation through our specialized Coaching Classes.</p>
+            <h3 data-en="Nurturing Curiosity & Academic Excellence" data-mr="गुणवत्तापूर्ण शिक्षण आणि वैयक्तिक लक्ष">Nurturing Curiosity & Academic Excellence</h3>
+            <p style="color: #475569; margin-bottom: 15px;" data-en="We provide a safe, joyful, and stimulating environment for Junior School kids while building a strong academic foundation through our Coaching Classes." data-mr="लहान मुलांसाठी सुरक्षित व आनंददायी वातावरण आणि शालेय विद्यार्थ्यांचा पाया पक्का करण्यासाठी आम्ही विशेष कोचिंग क्लासेस चालवतो.">We provide a safe, joyful, and stimulating environment for Junior School kids while building a strong academic foundation through our Coaching Classes.</p>
             <ul>
-                <li>Experienced & Caring Faculty</li>
-                <li>Personal Attention with Small Batch Sizes</li>
-                <li>Activity-Based Learning & Regular Weekly Tests</li>
-                <li>Regular Parent-Teacher Progress Updates</li>
+                <li data-en="Experienced & Caring Faculty" data-mr="अनुभवी आणि प्रेमळ शिक्षक वर्ग">Experienced & Caring Faculty</li>
+                <li data-en="Personal Attention with Small Batch Sizes" data-mr="मर्यादित विद्यार्थी संख्या आणि प्रत्येक मुलाकडे वैयक्तिक लक्ष">Personal Attention with Small Batch Sizes</li>
+                <li data-en="Activity-Based Learning & Regular Weekly Tests" data-mr="उपक्रमातून शिक्षण आणि दर आठवड्याला सराव चाचण्या">Activity-Based Learning & Regular Weekly Tests</li>
+                <li data-en="Regular Parent-Teacher Progress Updates" data-mr="पालक-शिक्षक नियमित संवाद व प्रगती अहवाल">Regular Parent-Teacher Progress Updates</li>
             </ul>
         </div>
     </section>
 
-    <!-- Academics Section -->
     <section id="academics" style="background: #eff6ff; max-width: 100%; padding: 70px 20px;">
         <div style="max-width: 1100px; margin: auto;">
             <div class="section-title">
-                <h2>Our Academic Programs</h2>
+                <h2 data-en="Our Academic Programs" data-mr="आमचे शैक्षणिक उपक्रम व कोर्सेस">Our Academic Programs</h2>
                 <div class="underline"></div>
             </div>
             <div class="grid-2">
                 <div class="card card-yellow">
-                    <h3>🎨 Junior School (Pre-Primary)</h3>
-                    <p style="color: #475569;">Play-way method focusing on motor skills, communication, and joyful early education.</p>
+                    <h3 data-en="🎨 Junior School (Pre-Primary)" data-mr="🎨 ज्युनिअर स्कूल (पूर्व-प्राथमिक)">🎨 Junior School (Pre-Primary)</h3>
+                    <p style="color: #475569;" data-en="Play-way method focusing on motor skills, communication, and joyful early education." data-mr="खेळातून शिक्षण पद्धतीने मुलांचा बौद्धिक आणि भाषिक विकास.">Play-way method focusing on motor skills, communication, and joyful early education.</p>
                     <ul>
-                        <li>Playgroup (2+ Years)</li>
-                        <li>Nursery (3+ Years)</li>
-                        <li>Junior KG & Senior KG</li>
+                        <li data-en="Playgroup (2+ Years)" data-mr="प्लेग्रुप (वय २+ वर्षे)">Playgroup (2+ Years)</li>
+                        <li data-en="Nursery (3+ Years)" data-mr="नर्सरी (वय ३+ वर्षे)">Nursery (3+ Years)</li>
+                        <li data-en="Junior KG & Senior KG" data-mr="ज्युनिअर के.जी. आणि सिनिअर के.जी.">Junior KG & Senior KG</li>
                     </ul>
                 </div>
                 <div class="card card-blue">
-                    <h3>📚 Coaching Classes (1st to 10th)</h3>
-                    <p style="color: #475569;">Concept clarity, regular weekly tests, and exam preparation for State & CBSE boards.</p>
+                    <h3 data-en="📚 Coaching Classes (1st to 10th)" data-mr="📚 कोचिंग क्लासेस (१ ली ते १० वी)">📚 Coaching Classes (1st to 10th)</h3>
+                    <p style="color: #475569;" data-en="Concept clarity, regular weekly tests, and exam preparation for State & CBSE boards." data-mr="स्टेट बोर्ड व CBSE अभ्यासक्रमाची सखोल तयारी आणि नियमित सराव परीक्षा.">Concept clarity, regular weekly tests, and exam preparation for State & CBSE boards.</p>
                     <ul>
-                        <li>Primary Section (1st to 4th - All Subjects)</li>
-                        <li>Middle School (5th to 7th - Maths, Science, English)</li>
-                        <li>High School (8th to 10th - Board Exam Special)</li>
+                        <li data-en="Primary Section (1st to 4th - All Subjects)" data-mr="प्राथमिक विभाग (१ ली ते ४ थी - सर्व विषय)">Primary Section (1st to 4th - All Subjects)</li>
+                        <li data-en="Middle School (5th to 7th - Maths, Science, English)" data-mr="माध्यमिक विभाग (५ वी ते ७ वी - गणित, विज्ञान, इंग्रजी)">Middle School (5th to 7th - Maths, Science, English)</li>
+                        <li data-en="High School (8th to 10th - Board Exam Special)" data-mr="हायस्कूल विभाग (८ वी ते १० वी - बोर्ड परीक्षा विशेष)">High School (8th to 10th - Board Exam Special)</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- Photo Gallery Section -->
     <section id="gallery">
         <div class="section-title">
-            <h2>Photo Gallery</h2>
+            <h2 data-en="Photo Gallery" data-mr="फोटो गॅलरी">Photo Gallery</h2>
             <div class="underline"></div>
         </div>
         <div class="gallery-grid">
@@ -162,24 +144,23 @@
         </div>
     </section>
 
-    <!-- Enquiry Form Section -->
     <section id="enquiry" style="background: #f1f5f9; max-width: 100%; padding: 70px 20px;">
         <div class="section-title">
-            <h2>Admission Enquiry</h2>
+            <h2 data-en="Admission Enquiry" data-mr="प्रवेश चौकशी फॉर्म">Admission Enquiry</h2>
             <div class="underline"></div>
         </div>
         <div class="form-container">
             <form id="whatsappForm">
                 <div class="form-group">
-                    <label>Student / Parent Name *</label>
-                    <input type="text" id="name" required placeholder="Enter full name">
+                    <label data-en="Student / Parent Name *" data-mr="विद्यार्थ्याचे / पालकांचे पूर्ण नाव *">Student / Parent Name *</label>
+                    <input type="text" id="name" required placeholder="Name / नाव">
                 </div>
                 <div class="form-group">
-                    <label>Mobile Number *</label>
+                    <label data-en="Mobile Number *" data-mr="मोबाईल नंबर *">Mobile Number *</label>
                     <input type="tel" id="phone" required placeholder="10-digit mobile number">
                 </div>
                 <div class="form-group">
-                    <label>Interested Program *</label>
+                    <label data-en="Interested Program *" data-mr="कोणत्या वर्गासाठी चौकशी करायची आहे? *">Interested Program *</label>
                     <select id="course">
                         <option>Junior School (Playgroup / Nursery / KG)</option>
                         <option>Coaching Classes (1st to 4th)</option>
@@ -188,44 +169,46 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Message / Query</label>
-                    <textarea id="message" rows="3" placeholder="Any specific question?"></textarea>
+                    <label data-en="Message / Query" data-mr="तुमचा प्रश्न / संदेश">Message / Query</label>
+                    <textarea id="message" rows="3" placeholder="Message / संदेश"></textarea>
                 </div>
-                <button type="submit" class="btn-submit">💬 Send Enquiry on WhatsApp</button>
+                <button type="submit" class="btn-submit" data-en="💬 Send Enquiry on WhatsApp" data-mr="💬 व्हॉट्सॲपवर चौकशी पाठवा">💬 Send Enquiry on WhatsApp</button>
             </form>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p style="font-size: 18px; font-weight: bold;">Shivansh Junior School & Coaching Classes</p>
+        <p style="font-size: 18px; font-weight: bold;" data-en="Shivansh Junior School & Coaching Classes" data-mr="शिवांश ज्युनिअर स्कूल आणि कोचिंग क्लासेस">Shivansh Junior School & Coaching Classes</p>
         <p style="color: #94a3b8; font-size: 14px; margin-top: 5px;">Address: Pune / Latur, Maharashtra | Contact: +91 9359912280</p>
         <p style="color: #64748b; font-size: 12px; margin-top: 15px;">&copy; 2026 Shivansh Academy. All Rights Reserved.</p>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me." target="_blank" class="whatsapp-float">💬 WhatsApp</a>
+    <a href="https://wa.me" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
 
     <script>
+        function setLang(lang) {
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+            document.querySelectorAll('[data-en]').forEach(function(el) {
+                el.innerHTML = el.getAttribute('data-' + lang);
+            });
+        }
+
         document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault();
             var name = document.getElementById('name').value;
             var phone = document.getElementById('phone').value;
             var course = document.getElementById('course').value;
             var message = document.getElementById('message').value;
-            
             var whatsappNumber = "919359912280"; 
-            
             var url = "https://wa.me" + whatsappNumber + "?text="
                 + "*New Admission Enquiry*%0a"
                 + "*Name:* " + encodeURIComponent(name) + "%0a"
                 + "*Phone:* " + encodeURIComponent(phone) + "%0a"
                 + "*Program:* " + encodeURIComponent(course) + "%0a"
                 + "*Message:* " + encodeURIComponent(message);
-                
             window.open(url, '_blank').focus();
         });
     </script>
-
 </body>
 </html>

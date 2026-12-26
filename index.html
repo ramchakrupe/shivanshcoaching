@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future Junior School & Coaching Classes</title>
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <i class="fas fa-graduation-cap text-3xl text-blue-600 mr-2"></i>
+                    <span class="font-bold text-xl text-blue-900">Bright Future <span class="text-orange-500">Academy</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium items-center">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600">About Us</a>
+                    <a href="#academics" class="text-gray-700 hover:text-blue-600">Academics</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-blue-600">Gallery</a>
+                    <a href="#enquiry" class="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600 transition">Enquire Now</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Home</a>
+            <a href="#about" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">About Us</a>
+            <a href="#academics" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Academics</a>
+            <a href="#gallery" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Gallery</a>
+            <a href="#enquiry" class="block py-2 text-center bg-orange-500 text-white rounded-lg font-medium">Enquire Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-16 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <span class="bg-orange-500 text-xs font-bold uppercase px-3 py-1 rounded-full tracking-wider">Admissions Open 2026-27</span>
+                <h1 class="text-4xl md:text-5xl font-bold mt-4 leading-tight">Shaping Young Minds for a <span class="text-yellow-400">Brighter Tomorrow</span></h1>
+                <p class="mt-4 text-lg text-blue-100">Quality Junior School education with fun learning and result-oriented Coaching Classes for school students.</p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#enquiry" class="bg-yellow-400 text-blue-900 font-bold px-6 py-3 rounded-lg shadow-lg hover:bg-yellow-300 transition">Apply for Admission</a>
+                    <a href="#academics" class="border border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white hover:text-blue-900 transition">Explore Courses</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://unsplash.com" alt="Students Learning" class="rounded-2xl shadow-2xl border-4 border-white/20">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900">About Our Institution</h2>
+                <div class="w-20 h-1 bg-orange-500 mx-auto mt-2"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <img src="https://unsplash.com" alt="Classroom" class="rounded-xl shadow-lg">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Nurturing Curiosity & Academic Excellence</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        We provide a safe, joyful, and stimulating environment for Junior School kids while building a strong academic foundation through our specialized Coaching Classes.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Experienced & Caring Faculty</li>
+                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Personal Attention with Small Batch Sizes</li>
+                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Activity-Based Learning & Regular Parent-Teacher Updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Academics Section -->
+    <section id="academics" class="py-16 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900">Our Academic Programs</h2>
+                <div class="w-20 h-1 bg-orange-500 mx-auto mt-2"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-yellow-400 hover:shadow-xl transition">
+                    <div class="w-14 h-14 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Junior School (Pre-Primary)</h3>
+                    <p class="text-gray-600 mb-4">Play-way method focusing on motor skills, communication, and joyful early education.</p>
+                    <ul class="text-sm text-gray-700 space-y-2 font-medium">
+                        <li>• Playgroup (2+ Years)</li>
+                        <li>• Nursery (3+ Years)</li>
+                        <li>• Junior KG & Senior KG</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-blue-600 hover:shadow-xl transition">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Coaching Classes (1st to 10th)</h3>
+                    <p class="text-gray-600 mb-4">Concept clarity, regular weekly tests, and exam preparation for State & CBSE boards.</p>
+                    <ul class="text-sm text-gray-700 space-y-2 font-medium">
+                        <li>• Primary Section (1st to 4th - All Subjects)</li>
+                        <li>• Middle School (5th to 7th - Maths, Science, English)</li>
+                        <li>• High School (8th to 10th - Board Exam Special)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900">Photo Gallery</h2>
+                <p class="text-gray-500 mt-2">Glimpses of our classrooms, events, and student activities</p>
+                <div class="w-20 h-1 bg-orange-500 mx-auto mt-2"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <img src="https://unsplash.com" alt="Gallery 1" class="rounded-xl shadow hover:scale-105 transition duration-300 h-64 w-full object-cover">
+                <img src="https://unsplash.com" alt="Gallery 2" class="rounded-xl shadow hover:scale-105 transition duration-300 h-64 w-full object-cover">
+                <img src="https://unsplash.com" alt="Gallery 3" class="rounded-xl shadow hover:scale-105 transition duration-300 h-64 w-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form Section -->
+    <section id="enquiry" class="py-16 bg-gray-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-blue-900">Admission Enquiry</h2>
+                    <p class="text-gray-600 mt-1">Fill out the form below and we will call you back shortly.</p>
+                </div>
+                <form id="whatsappForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Student / Parent Name *</label>
+                        <input type="text" id="name" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Enter full name">
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Mobile Number *</label>
+                            <input type="tel" id="phone" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="10-digit mobile number">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Interested Program *</label>
+                            <select id="course" class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option>Junior School (Playgroup / Nursery / KG)</option>
+                                <option>Coaching Classes (1st to 4th)</option>
+                                <option>Coaching Classes (5th to 7th)</option>
+                                <option>Coaching Classes (8th to 10th)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Message / Query</label>
+                        <textarea id="message" rows="3" class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Any specific question?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg hover:bg-blue-800 transition flex items-center justify-center">
+                        <i class="fab fa-whatsapp text-xl mr-2"></i> Send Enquiry on WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white py-8 text-center">
+        <p class="font-semibold text-lg">Bright Future Junior School & Coaching Classes</p>
+        <p class="text-sm text-gray-400 mt-1">Address: Your School Address Here | Phone: +91 98765 43210</p>
+        <p class="text-xs text-gray-500 mt-4">&copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('name').value;
+            var phone = document.getElementById('phone').value;
+            var course = document.getElementById('course').value;
+            var message = document.getElementById('message').value;
+            
+            var whatsappNumber = "919876543210"; 
+            
+            var url = "https://wa.me" + whatsappNumber + "?text="
+                + "*New Admission Enquiry*%0a"
+                + "*Name:* " + encodeURIComponent(name) + "%0a"
+                + "*Phone:* " + encodeURIComponent(phone) + "%0a"
+                + "*Program:* " + encodeURIComponent(course) + "%0a"
+                + "*Message:* " + encodeURIComponent(message);
+                
+            window.open(url, '_blank').focus();
+        });
+    </script>
+
+</body>
+</html>

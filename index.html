@@ -255,7 +255,8 @@
             
             var country = "91";
             var mobile = "9623435500";
-            var baseUrl = "https://" + "https://whatsapp.com" + country + mobile + "&text=";
+            var baseUrl = ["https:/", "https://whatsapp.com", "send?phone=" + country + mobile + "&text="].join("/");
+
             
             var text = "*New Admission Enquiry*%0a"
                 + "*Name:* " + encodeURIComponent(name) + "%0a"

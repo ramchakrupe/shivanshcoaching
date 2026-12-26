@@ -65,12 +65,38 @@
     </style>
 </head>
 <body>
-    <!-- Top Marquee Bar (Left to Right) -->
-    <div style="background: #f97316; color: #ffffff; padding: 6px 0; font-size: 14px; font-weight: bold; position: fixed; top: 0; width: 100%; z-index: 1001;">
-        <marquee direction="right" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();" data-en="📢 Admissions Open 2026-27! Hurry up, take admission soon. Visit our campus or Call us at +91 9623435500! 🎓" data-mr="📢 प्रवेश सुरू २०२६-२७! लवकरात लवकर प्रवेश घ्या. आजच भेट द्या किंवा +91 9623435500 वर कॉल करा! 🎓">
-            📢 Admissions Open 2026-27! Hurry up, take admission soon. Visit our campus or Call us at +91 9623435500! 🎓
-        </marquee>
+        <!-- Fixed Header (Marquee + Menu एकत्र) -->
+    <div style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 3px 10px rgba(0,0,0,0.12);">
+        
+        <!-- 1. आकर्षक मराठी Marquee पट्टी (Right to Left) -->
+        <div style="background: linear-gradient(90deg, #b91c1c, #ea580c, #b91c1c); color: #fef08a; padding: 7px 0; font-size: 14px; font-weight: bold; letter-spacing: 0.4px;">
+            <marquee direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+                📢 प्रवेश सुरू २०२६-२७! लवकरात लवकर प्रवेश घ्या — शिवांश ज्युनिअर स्कूल आणि कोचिंग क्लासेस. आजच प्रत्यक्ष भेट द्या किंवा +91 9623435500 वर संपर्क करा! 🎓
+            </marquee>
+        </div>
+
+        <!-- 2. पांढरा मेनू बार (याच्या अगदी खाली) -->
+        <nav style="position: static; box-shadow: none;">
+            <div class="nav-container">
+                <a href="#home" class="logo">🎓 Shivansh <span>Academy</span></a>
+                <div class="nav-right">
+                    <div class="nav-links">
+                        <a href="#home" data-en="Home" data-mr="मुख्य पान">Home</a>
+                        <a href="#about" data-en="About" data-mr="आमच्याबद्दल">About</a>
+                        <a href="#academics" data-en="Academics" data-mr="शैक्षणिक">Academics</a>
+                        <a href="#gallery" data-en="Gallery" data-mr="गॅलरी">Gallery</a>
+                        <a onclick="document.getElementById('whatsappForm').reset(); document.getElementById('enquiryModal').style.display='flex';" class="btn-nav" data-en="Enquire Now" data-mr="चौकशी करा">Enquire Now</a>
+                    </div>
+                    <div class="lang-switch">
+                        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+                        <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मराठी</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
     </div>
+
     <nav>
         <div class="nav-container">
             <a href="#home" class="logo">🎓 Shivansh <span>Academy</span></a>

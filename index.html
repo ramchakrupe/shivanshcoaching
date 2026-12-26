@@ -193,8 +193,7 @@
             </form>
         </div>
     </div>
-
-    <script>
+        <script>
         function setLang(lang) {
             document.getElementById('btn-en').classList.toggle('active', lang === 'en');
             document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
@@ -202,7 +201,6 @@
                 el.innerHTML = el.getAttribute('data-' + lang);
             });
         }
-
         document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault();
             var name = document.getElementById('name').value;
@@ -210,18 +208,20 @@
             var course = document.getElementById('course').value;
             var message = document.getElementById('message').value;
             
-            var url = "https://wa.me"
-                + "*New Admission Enquiry*%0a"
+            var country = "91";
+            var mobile = "9623435500";
+            var baseUrl = "https://" + "https://whatsapp.com" + country + mobile + "&text=";
+            
+            var text = "*New Admission Enquiry*%0a"
                 + "*Name:* " + encodeURIComponent(name) + "%0a"
                 + "*Phone:* " + encodeURIComponent(phone) + "%0a"
                 + "*Program:* " + encodeURIComponent(course) + "%0a"
                 + "*Message:* " + encodeURIComponent(message);
                 
-            window.open(url, '_blank').focus();
+            window.open(baseUrl + text, '_blank');
             this.reset();
-            document.getElementById('enquiryModal').style.display='none';
+            document.getElementById('enquiryModal').style.display = 'none';
         });
     </script>
 </body>
 </html>
-

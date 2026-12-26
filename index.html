@@ -211,9 +211,9 @@
     </div>
 
     <script>
-        var waPhone = "91" + "9623435500";
-        var waLink = "https:/" + "/https://whatsapp.com" + waPhone;
-        document.getElementById('directWaBtn').href = waLink;
+              var waPhone = "91" + "9623435500";
+        var waLink = "//api." + "whatsapp" + ".com/send?phone=" + waPhone;
+
 
         function setLang(lang) {
             document.getElementById('btn-en').classList.toggle('active', lang === 'en');

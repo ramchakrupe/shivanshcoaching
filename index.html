@@ -739,6 +739,59 @@
 
             targets.forEach(function(el) { observer.observe(el); });
         });
+        // शिवांश AI सहाय्यक (Smart FAQ Bot)
+        function toggleShivanshAI() {
+            var box = document.getElementById('shivanshAIModal');
+            box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function askQuickFAQ(question) {
+            addAIMessage(question, 'user');
+            setTimeout(function() {
+                addAIMessage(getShivanshReply(question), 'bot');
+            }, 300);
+        }
+
+        function handleAIInput(e) {
+            e.preventDefault();
+            var inp = document.getElementById('aiUserInput');
+            var q = inp.value.trim();
+            if (!q) return;
+            inp.value = '';
+            askQuickFAQ(q);
+        }
+
+        function addAIMessage(text, sender) {
+            var body = document.getElementById('aiChatBody');
+            var div = document.createElement('div');
+            if (sender === 'user') {
+                div.style.cssText = "background: #1e3a8a; color: white; padding: 8px 12px; border-radius: 14px; border-bottom-right-radius: 2px; align-self: flex-end; max-width: 85%;";
+            } else {
+                div.style.cssText = "background: #eff6ff; border: 1px solid #bfdbfe; color: #1e293b; padding: 10px 12px; border-radius: 14px; border-top-left-radius: 2px; align-self: flex-start; max-width: 92%;";
+            }
+            div.innerHTML = text;
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function getShivanshReply(q) {
+            var text = q.toLowerCase();
+            if (text.includes('वर्ग') || text.includes('माध्यम') || text.includes('board') || text.includes('class') || text.includes('course')) {
+                return "📚 <strong>उपलब्ध वर्ग व माध्यम:</strong><br>• <strong>ज्युनिअर स्कूल:</strong> प्लेग्रुप (२+ वर्षे), नर्सरी, ज्युनिअर के.जी. व सिनिअर के.जी.<br>• <strong>कोचिंग क्लासेस:</strong> इयत्ता १ ली ते १० वी (मराठी, सेमी-इंग्रजी, CBSE आणि ICSE माध्यम).";
+            } else if (text.includes('वेळ') || text.includes('time') || text.includes('timing') || text.includes('batch')) {
+                return "🕒 <strong>बॅचच्या वेळा (सोमवार ते शनिवार):</strong><br>• <strong>ज्युनिअर स्कूल:</strong> सकाळी ०९:०० ते दुपारी १२:००.<br>• <strong>कोचिंग (१ ली ते १० वी):</strong> विद्यार्थ्यांच्या शाळेनुसार सकाळ व संध्याकाळच्या स्वतंत्र बॅचेस उपलब्ध आहेत.";
+            } else if (text.includes('पत्ता') || text.includes('कुठे') || text.includes('address') || text.includes('location') || text.includes('संपर्क') || text.includes('number')) {
+                return "📍 <strong>पत्ता:</strong> मातोश्री हॉस्पिटलच्या मागे, पंचवटी हनुमान मंदिराच्या बाजूला, प्र. क्र. ५, लातूर.<br>📞 <strong>संपर्क:</strong> +91 9623435500 / +91 9307420865";
+            } else if (text.includes('चाचणी') || text.includes('test') || text.includes('अभ्यास') || text.includes('exam')) {
+                return "✍️ <strong>अभ्यास व चाचणी पद्धत:</strong><br>• प्रत्येक बॅचमध्ये मर्यादित विद्यार्थी संख्या व वैयक्तिक लक्ष.<br>• सोप्या हस्तलिखित नोट्स आणि दर आठवड्याला सराव चाचण्या (Weekly Tests).<br>• पालकांना नियमित प्रगती अहवाल कळवला जातो.";
+            } else if (text.includes('फी') || text.includes('fee') || text.includes('प्रवेश') || text.includes('admission')) {
+                return "🎓 <strong>२०२६-२७ प्रवेश सुरू आहेत!</strong><br>फी स्ट्रक्चर व प्रवेशासाठी <a href='tel:+919623435500' style='color:#1d4ed8; font-weight:bold;'>+91 9623435500</a> वर कॉल करा किंवा उजव्या कोपऱ्यातील <strong>Enquiry / WhatsApp</strong> बटणावर क्लिक करा.";
+            } else if (text.includes('संचालक') || text.includes('शिक्षक') || text.includes('स्वाती') || text.includes('शाम') || text.includes('जयश्री')) {
+                return "👩‍🏫 आमच्या संस्थेचे नेतृत्व <strong>सौ. स्वाती चक्रुपे</strong> (संचालिका), <strong>श्री. शाम चक्रुपे</strong> (मार्गदर्शक) आणि <strong>जयश्री गोडभरले</strong> (प्रमुख मार्गदर्शक) करतात.";
+            } else {
+                return "तुमच्या प्रश्नाबद्दल अधिक सविस्तर माहितीसाठी कृपया <strong>+91 9623435500</strong> वर संपर्क साधा किंवा खालील <strong>Enquiry</strong> बटणावर क्लिक करा! 😊";
+            }
+        }
 
     </script>
 </body>

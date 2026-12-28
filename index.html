@@ -60,10 +60,17 @@
         .card-3d ul li::before { content: "✦ "; color: var(--accent); font-weight: bold; }
         .leader-card { position: relative; padding-top: 40px; text-align: center; border: 2px solid rgba(250,204,21,0.7); }
         .leader-badge { background: linear-gradient(135deg, #1e3a8a, #312e81); color: #facc15; padding: 4px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
-        .avatar-ring { width: 100px; height: 100px; margin: 0 auto 12px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #f97316, #facc15); }
+        .avatar-ring { width: 125px; height: 125px; margin: 0 auto 14px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #f97316, #facc15); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25); }
         .avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #e2e8f0; display: flex; align-items: center; justify-content: center; }
-        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .avatar-inner img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            object-position: center 12%; 
+            transform: scale(2.1); 
+            transform-origin: center 15%; 
+        }
+       .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
         .photo-box { background: white; height: 210px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; font-weight: 600; border: 2px dashed #cbd5e1; padding: 8px; overflow: hidden; }
         .photo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.7); z-index: 2000; align-items: center; justify-content: center; padding: 15px; }
@@ -301,7 +308,7 @@
                 <a href="tel:+919623435500" style="flex: 1; min-width: 130px; background: #1e3a8a; color: white; padding: 11px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 6px 15px rgba(30,58,138,0.3);" data-en="📞 Call Now" data-mr="📞 कॉल करा">
                     📞 कॉल करा
                 </a>
-                <a href="whatsapp://send?phone=919623435500&text=%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%86%E0%A4%AA%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%E0%A5%87%E0%A4%B8%20%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%AA%E0%A4%BE%E0%A4%B5%E0%A4%C9%80%20%E0%A4%AA%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%9C%E0%A5%87%2C" style="flex: 1; min-width: 130px; background: #25d366; color: white; padding: 11px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 15px rgba(37,211,102,0.35);">
+                <a href="whatsapp://send?phone=919623435500&text=%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%86%E0%A4%AA%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%E0%A5%87%E0%A4%B8%20%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%AA%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%9C%E0%A5%87%2C" style="flex: 1; min-width: 130px; background: #25d366; color: white; padding: 11px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 15px rgba(37,211,102,0.35);">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
                     <span data-en="WhatsApp" data-mr="WhatsApp करा">WhatsApp करा</span>
                 </a>

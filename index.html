@@ -176,22 +176,21 @@
                 </p>
             </div>
 
-            <!-- २. मधला बॉक्स: थेट Google Map -->
-            <div style="background: white; border: 3px solid #facc15; border-radius: 16px; overflow: hidden; min-height: 250px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">
-             <iframe 
-             src="https://google.com"
-            width="100%" 
-            height="100%" 
-            style="border:0; min-height: 250px; display: block;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-            <a href="https://maps.app.goo.gl/eUt37u7TsHDPf5cH8" target="_blank" style="background: #facc15; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 13px; margin-top: 6px; display: inline-block;" data-en="🗺️ Open Exact Location" data-mr="🗺️ गुगल मॅपवर अचूक पत्ता पहा">
-            🗺️ गुगल मॅपवर अचूक पत्ता पहा
-            </a>
+           <!-- २. मधला बॉक्स: थेट Google Map -->
+<div style="background: white; border: 3px solid #facc15; border-radius: 16px; overflow: hidden; min-height: 250px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); text-align: center; padding-bottom: 10px;">
+    <iframe 
+        id="liveMap"
+        width="100%" 
+        height="220" 
+        style="border:0; display: block;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+    <a href="https://maps.app.goo.gl/eUt37u7TsHDPf5cH8" target="_blank" style="background: #facc15; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 13px; margin-top: 8px; display: inline-block;" data-en="🗺️ Open Exact Location" data-mr="🗺️ गुगल मॅपवर अचूक पत्ता पहा">
+        🗺️ गुगल मॅपवर अचूक पत्ता पहा
+    </a>
+</div>
 
-            </div>
 
             <!-- ३. उजवा बॉक्स: पत्ता, संचालिका आणि कॉल बटण -->
             <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 16px; padding: 30px 25px; display: flex; flex-direction: column; justify-content: center; text-align: center;">
@@ -329,6 +328,28 @@ function setLang(lang) {
     }
 }
 </script>
-                 
+        <script>
+// गुगल मॅप लोड करणे (लातूर)
+window.addEventListener('DOMContentLoaded', function() {
+    var mapFrame = document.getElementById('liveMap');
+    if (mapFrame) {
+        mapFrame.src = "https://maps.google" + ".com/maps?q=Panchavati+Hanuman+Mandir+Latur&t=&z=16&ie=UTF8&iwloc=&output=embed";
+    }
+});
+
+// भाषा बदलणे (English / मराठी)
+function setLang(lang) {
+    document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+        el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    var btnEn = document.getElementById('btn-en');
+    var btnMr = document.getElementById('btn-mr');
+    if (btnEn && btnMr) {
+        btnEn.classList.toggle('active', lang === 'en');
+        btnMr.classList.toggle('active', lang === 'mr');
+    }
+}
+</script>
+         
 </body>
 </html>

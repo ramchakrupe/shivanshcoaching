@@ -1357,6 +1357,25 @@
             }
         });
     </script>
+    <script>
+        // १. एका वेळी एकच सब-मेनू उघडण्यासाठी व इतर जुने सब-मेनू बंद करण्यासाठी
+        document.querySelectorAll('.dropdown').forEach(function(drop) {
+            drop.addEventListener('click', function(e) {
+                document.querySelectorAll('.dropdown').forEach(function(other) {
+                    if (other !== drop) other.classList.remove('open');
+                });
+            });
+        });
+
+        // २. सब-मेनूच्या बाहेर स्क्रीनवर कुठेही क्लिक केल्यास सब-मेनू बंद होण्यासाठी
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(function(drop) {
+                    drop.classList.remove('open');
+                });
+            }
+        });
+    </script>
 
 </body>
 </html>

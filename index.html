@@ -308,6 +308,22 @@
     document.getElementById("gmapFrame").src = "https://www." + domain + path + "?q=" + q + "&output=embed";
     document.getElementById("gmapBtn").href = "https://www." + domain + path + "?q=" + q;
 </script>
-                    
+   <script>
+function setLang(lang) {
+    // 'data-en' आणि 'data-mr' असलेला सर्व मजकूर बदला
+    document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+        el.innerHTML = el.getAttribute('data-' + lang);
+    });
+
+    // बटणाचा निळा रंग (Active स्टेटस) बदला
+    var btnEn = document.getElementById('btn-en');
+    var btnMr = document.getElementById('btn-mr');
+    if (btnEn && btnMr) {
+        btnEn.classList.toggle('active', lang === 'en');
+        btnMr.classList.toggle('active', lang === 'mr');
+    }
+}
+</script>
+                 
 </body>
 </html>

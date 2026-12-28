@@ -744,7 +744,7 @@
 
     </section>
                 <!-- ३-कॉलम गडद निळा फूटर (संस्था + शाखा १ व २ पत्ते व मिनी Google Map) -->
-    <footer id="contact" style="background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%) !important; color: #ffffff !important; padding: 50px 18px 165px !important; border-top: 4px solid #facc15; margin-top: 30px;">
+        <footer id="contact" style="background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%) !important; color: #ffffff !important; padding: 28px 18px 85px !important; border-top: 4px solid #facc15; margin-top: 20px;">
         <div style="max-width: 1150px; margin: auto;">
             
             <div style="text-align: center; margin-bottom: 28px;">
@@ -943,6 +943,31 @@
             0% { transform: translateX(-50%); }
             100% { transform: translateX(0); }
         }
+                /* Mobile-First UI Polish (सर्व विभाग मोबाईलवर स्वच्छ व सुटसुटीत दिसण्यासाठी) */
+        @media (max-width: 768px) {
+            body { font-size: 14.5px; }
+            section { padding: 26px 14px !important; }
+            .section-title h2 { font-size: 22px !important; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr !important; gap: 18px !important; }
+            .card-3d { padding: 20px 16px !important; border-radius: 18px !important; }
+            
+            /* फोटो गॅलरी कार्ड्स मोबाईल साईज */
+            .gallery-track .card-3d { width: 265px !important; padding: 12px !important; }
+            
+            /* व्हिडिओ गॅलरी मोबाईलवर २ कॉलम सुटसुटीत */
+            #video-gallery > div:last-child { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+            #video-gallery .card-3d { height: 260px !important; border-radius: 16px !important; }
+            
+            /* फूटर मोबाईल UI व तळाच्या बटणांसाठी पुरेशी जागा */
+            #contact { padding: 28px 14px 125px !important; }
+            #contact h2 { font-size: 21px !important; }
+            
+            /* उजव्या कोपऱ्यातील तरंगती बटणे मोबाईलवर आटोपशीर */
+            div[style*="bottom: 18px; right: 18px"] { bottom: 12px !important; right: 12px !important; gap: 7px !important; }
+            div[style*="bottom: 18px; right: 18px"] button,
+            div[style*="bottom: 18px; right: 18px"] a { padding: 8px 13px !important; font-size: 12.5px !important; }
+        }
+
     </style>
     <!-- १. मार्गदर्शक प्रोफाईल पॉप-अप कार्ड (Mentor Profile Modal) -->
     <div id="profileModal" onclick="if(event.target===this) this.style.display='none'" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(6px); z-index: 4000; justify-content: center; align-items: center; padding: 16px;">

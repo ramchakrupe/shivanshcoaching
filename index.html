@@ -223,6 +223,30 @@
             opacity: 1;
             transform: translateY(0) scale(1);
         }
+        /* Photo Gallery Auto-Scroll Animation */
+        .gallery-marquee-wrapper {
+            overflow: hidden;
+            width: 100%;
+            padding: 15px 0;
+            position: relative;
+        }
+        .gallery-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            animation: autoScrollGallery 22s linear infinite;
+        }
+        .gallery-track:hover, .gallery-track:active {
+            animation-play-state: paused;
+        }
+        .gallery-track .card-3d {
+            width: 310px;
+            flex-shrink: 0;
+        }
+        @keyframes autoScrollGallery {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
 
     </style>
     <!-- Google, ChatGPT & Gemini AI Search Optimization (Schema.org JSON-LD) -->
@@ -812,6 +836,15 @@
 
         </div>
     </div>
+        /* Photo Gallery Auto-Scroll */
+        .gallery-marquee-wrapper { overflow: hidden; width: 100%; padding: 12px 0; }
+        .gallery-track { display: flex; gap: 22px; width: max-content; animation: autoScrollGallery 20s linear infinite; }
+        .gallery-track:hover, .gallery-track:active { animation-play-state: paused; }
+        .gallery-track .card-3d { width: 300px; flex-shrink: 0; }
+        @keyframes autoScrollGallery {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
 
 
     <style>
@@ -1129,6 +1162,20 @@
             document.getElementById('videoContainer').innerHTML = '';
             document.getElementById('videoPlayerModal').style.display = 'none';
         }
+    </script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            var grid = document.querySelector('#gallery .gallery-grid');
+            if (grid) {
+                var wrapper = document.createElement('div');
+                wrapper.className = 'gallery-marquee-wrapper';
+                var track = document.createElement('div');
+                track.className = 'gallery-track';
+                track.innerHTML = grid.innerHTML + grid.innerHTML;
+                wrapper.appendChild(track);
+                grid.parentNode.replaceChild(wrapper, grid);
+            }
+        });
     </script>
 
 </body>

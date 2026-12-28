@@ -210,56 +210,91 @@
         </div>
     </footer>
 
-    <a href="https://wa.me" target="_blank" class="floating-wa">💬 WhatsApp</a>
+        <!-- Floating Enquiry & WhatsApp Buttons (As It Is) -->
+    <div style="position: fixed; bottom: 18px; right: 18px; display: flex; gap: 10px; z-index: 1000;">
+        <button onclick="document.getElementById('whatsappForm').reset(); document.getElementById('enquiryModal').style.display='flex';" style="background: #f97316; color: white; border: none; padding: 11px 18px; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 15px; cursor: pointer;" data-en="📝 Enquiry" data-mr="📝 चौकशी करा">📝 Enquiry</button>
+        <a id="directWaBtn" href="whatsapp://send?phone=919623435500&text=%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%86%E0%A4%AA%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%E0%A5%87%E0%A4%B8%20%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%AA%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%9C%E0%A5%87%2C" style="background: #25d366; color: white; padding: 11px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 15px; display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            WhatsApp
+        </a>
+    </div>
 
-    <div id="enquiryModal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeEnquiry()">×</button>
-            <h3 style="color:#1e3a8a; margin-bottom:15px; text-align:center;" data-en="Admission Enquiry Form" data-mr="प्रवेश चौकशी फॉर्म">प्रवेश चौकशी फॉर्म</h3>
-            <form id="whatsappForm" onsubmit="sendWhatsApp(event)">
+    <!-- Enquiry Popup Modal (As It Is) -->
+    <div id="enquiryModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 15px;">
+        <div style="background: white; width: 100%; max-width: 480px; padding: 25px; border-radius: 15px; position: relative;">
+            <button onclick="document.getElementById('enquiryModal').style.display='none'" style="position: absolute; top: 12px; right: 16px; font-size: 26px; font-weight: bold; color: #64748b; border: none; background: none; cursor: pointer;">&times;</button>
+            <h2 style="color: #1e3a8a; margin-bottom: 15px; font-size: 22px;" data-en="Admission Enquiry" data-mr="प्रवेश चौकशी फॉर्म">Admission Enquiry</h2>
+            <form id="whatsappForm">
                 <div class="form-group">
-                    <label data-en="Student Name *" data-mr="विद्यार्थ्याचे पूर्ण नाव *">विद्यार्थ्याचे पूर्ण नाव *</label>
-                    <input type="text" id="stName" required placeholder="उदा. आरव पाटील">
+                    <label data-en="Student / Parent Name *" data-mr="विद्यार्थ्याचे / पालकांचे पूर्ण नाव *">Student / Parent Name *</label>
+                    <input type="text" id="name" required placeholder="Name / नाव">
                 </div>
                 <div class="form-group">
-                    <label data-en="Mobile Number *" data-mr="पालकांचा मोबाईल नंबर *">पालकांचा मोबाईल नंबर *</label>
-                    <input type="tel" id="stPhone" required placeholder="उदा. 9876543210">
+                    <label data-en="Mobile Number (10 Digits) *" data-mr="मोबाईल नंबर (१० आकडी) *">Mobile Number (10 Digits) *</label>
+                    <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" placeholder="10-digit mobile number">
                 </div>
                 <div class="form-group">
-                    <label data-en="Select Class *" data-mr="इयत्ता / वर्ग निवडा *">इयत्ता / वर्ग निवडा *</label>
-                    <select id="stClass">
-                        <option value="Playgroup / Nursery / KG">Playgroup / Nursery / KG</option>
-                        <option value="1st to 4th Standard">1st to 4th Standard</option>
-                        <option value="5th to 7th Standard">5th to 7th Standard</option>
-                        <option value="8th to 10th Standard">8th to 10th Standard</option>
+                    <label data-en="Interested Program *" data-mr="कोणत्या वर्गासाठी चौकशी करायची आहे? *">Interested Program *</label>
+                    <select id="course">
+                        <option>Junior School (Playgroup / Nursery / KG)</option>
+                        <option>Coaching Classes (1st to 4th)</option>
+                        <option>Coaching Classes (5th to 7th)</option>
+                        <option>Coaching Classes (8th to 10th)</option>
                     </select>
                 </div>
-                <button type="submit" class="btn-submit" data-en="📲 Send on WhatsApp" data-mr="📲 व्हॉट्सअ‍ॅपवर माहिती पाठवा">📲 व्हॉट्सअ‍ॅपवर माहिती पाठवा</button>
+                <div class="form-group">
+                    <label data-en="Message / Query" data-mr="तुमचा प्रश्न / संदेश">Message / Query</label>
+                    <textarea id="message" rows="2" placeholder="Message / संदेश"></textarea>
+                </div>
+                <button type="submit" class="btn-submit" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                    <span data-en="Send on WhatsApp" data-mr="व्हॉट्सॲपवर पाठवा">Send on WhatsApp</span>
+                </button>
             </form>
         </div>
     </div>
 
+    <!-- Clean & Working JavaScript (No Syntax Errors) -->
     <script>
-    window.addEventListener('DOMContentLoaded', function() {
-        var m = document.getElementById('liveMap');
-        if (m) m.src = "https://maps.google" + ".com/maps?q=Panchavati+Hanuman+Mandir+Latur&t=&z=16&ie=UTF8&iwloc=&output=embed";
-    });
-    function setLang(l) {
-        document.querySelectorAll('[data-' + l + ']').forEach(el => el.innerHTML = el.getAttribute('data-' + l));
-        document.getElementById('btn-en').classList.toggle('active', l === 'en');
-        document.getElementById('btn-mr').classList.toggle('active', l === 'mr');
-    }
-    function openEnquiry() { document.getElementById('enquiryModal').style.display = 'flex'; }
-    function closeEnquiry() { document.getElementById('enquiryModal').style.display = 'none'; }
-    function sendWhatsApp(e) {
-        e.preventDefault();
-        var n = document.getElementById('stName').value;
-        var p = document.getElementById('stPhone').value;
-        var c = document.getElementById('stClass').value;
-        var txt = "Namaste, Shivansh Academy Admission Enquiry:%0AName: " + n + "%0AMobile: " + p + "%0AClass: " + c;
-        window.open("https://wa.me" + txt, "_blank");
-        closeEnquiry();
-    }
+        var waPhone = "919623435500";
+        var waLink = "https://api." + "whatsapp" + ".com/send?phone=" + waPhone;
+
+        function setLang(lang) {
+            var btnEn = document.getElementById('btn-en');
+            var btnMr = document.getElementById('btn-mr');
+            if (btnEn && btnMr) {
+                btnEn.classList.toggle('active', lang === 'en');
+                btnMr.classList.toggle('active', lang === 'mr');
+            }
+            document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+                el.innerHTML = el.getAttribute('data-' + lang);
+            });
+        }
+
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('name').value;
+            var phone = document.getElementById('phone').value;
+            var course = document.getElementById('course').value;
+            var message = document.getElementById('message').value;
+            
+            var text = "*New Admission Enquiry*%0a"
+                + "*Name:* " + encodeURIComponent(name) + "%0a"
+                + "*Phone:* " + encodeURIComponent(phone) + "%0a"
+                + "*Program:* " + encodeURIComponent(course) + "%0a"
+                + "*Message:* " + encodeURIComponent(message);
+                
+            window.open(waLink + "&text=" + text, '_blank');
+            this.reset();
+            document.getElementById('enquiryModal').style.display = 'none';
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            var mapFrame = document.getElementById('liveMap');
+            if (mapFrame) {
+                mapFrame.src = "https://maps.google" + ".com/maps?q=Panchavati+Hanuman+Mandir+Latur&t=&z=16&ie=UTF8&iwloc=&output=embed";
+            }
+        });
     </script>
 </body>
 </html>

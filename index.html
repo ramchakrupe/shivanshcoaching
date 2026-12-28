@@ -691,7 +691,7 @@
                     </div>
                 </div>
 
-                <!-- २. मधले कार्ड: शाखा क्रमांक १ + लोकेशन बटण -->
+                          <!-- २. मधले कार्ड: शाखा क्रमांक १ + लोकेशन बटण -->
                 <div style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(14px); border: 1px solid rgba(249, 115, 22, 0.45); border-top: 4px solid #f97316; border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3);">
                     <div>
                         <span style="background: rgba(249, 115, 22, 0.2); color: #fdba74; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; display: inline-block; margin-bottom: 10px;" data-en="BRANCH NO. 1" data-mr="शाखा क्रमांक १">शाखा क्रमांक १</span>
@@ -700,9 +700,9 @@
                             बागवान कॉम्प्लेक्स (अंडरग्राउंड), वैष्णवी हॉटेलसमोर, ५ नं. चौक, लातूर.
                         </p>
                     </div>
-                    <a href="https://goo.gl" target="_blank" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; padding: 11px 18px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);" data-en="📍 View Branch 1 Location" data-mr="📍 शाखा १ लोकेशन पहा (Map)">
+                    <button onclick="openBranchMap(1)" style="width: 100%; background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none; padding: 11px 18px; border-radius: 14px; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);" data-en="📍 View Branch 1 Location" data-mr="📍 शाखा १ लोकेशन पहा (Map)">
                         📍 शाखा १ लोकेशन पहा (Map)
-                    </a>
+                    </button>
                 </div>
 
                 <!-- ३. उजवे कार्ड: शाखा क्रमांक २ + लोकेशन बटण -->
@@ -714,9 +714,9 @@
                             जिजाई रेसिडेन्सी, प्रयागबाई पाटील कॉलेजजवळ, मयुरबन कॉलनी, कॉकसीट कॉलेजसमोर, लातूर.
                         </p>
                     </div>
-                    <a href="https://google.com" target="_blank" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; padding: 11px 18px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);" data-en="📍 View Branch 2 Location" data-mr="📍 शाखा २ लोकेशन पहा (Map)">
+                    <button onclick="openBranchMap(2)" style="width: 100%; background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; border: none; padding: 11px 18px; border-radius: 14px; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);" data-en="📍 View Branch 2 Location" data-mr="📍 शाखा २ लोकेशन पहा (Map)">
                         📍 शाखा २ लोकेशन पहा (Map)
-                    </a>
+                    </button>
                 </div>
 
             </div>
@@ -1098,6 +1098,16 @@
             }
         }
      </script>
+    <script>
+        function openBranchMap(branchNo) {
+            var base = "https://www.google" + ".com/maps/search/?api=1&query=";
+            if (branchNo === 1) {
+                window.open(base + encodeURIComponent("Bagwan Complex, 5 No. Chowk, Latur, Maharashtra"), "_blank");
+            } else {
+                window.open(base + encodeURIComponent("COCSIT College, Mayurban Colony, Latur, Maharashtra"), "_blank");
+            }
+        }
+    </script>
 
 </body>
 </html>

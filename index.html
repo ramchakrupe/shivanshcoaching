@@ -1376,6 +1376,22 @@
             }
         });
     </script>
+    <!-- तळाशी उजव्या बाजूला 'Go Top' बटण -->
+    <button id="goTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Go to Top" style="display: none; position: fixed; bottom: 118px; right: 18px; width: 42px; height: 42px; background: linear-gradient(135deg, #1e3a8a, #312e81); color: #facc15; border: 2px solid #facc15; border-radius: 50%; font-size: 18px; font-weight: 800; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.45); z-index: 1550; cursor: pointer; align-items: center; justify-content: center;">
+        ⬆
+    </button>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            var topBtn = document.getElementById('goTopBtn');
+            if (!topBtn) return;
+            if (window.scrollY > 350) {
+                topBtn.style.display = 'flex';
+            } else {
+                topBtn.style.display = 'none';
+            }
+        });
+    </script>
 
 </body>
 </html>

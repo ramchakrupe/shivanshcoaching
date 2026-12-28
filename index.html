@@ -5,56 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shivansh Junior School & Coaching Classes - Latur</title>
     <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
             --primary: #1e3a8a;
             --secondary: #312e81;
             --accent: #f97316;
             --gold: #facc15;
-            --bg-light: #f1f5f9;
             --text-dark: #0f172a;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; scroll-behavior: smooth; }
-        body { background: radial-gradient(circle at top right, #e0e7ff, #f8fafc 40%, #eff6ff 100%); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        body { background: radial-gradient(circle at top right, #e0e7ff, #f8fafc 45%, #eff6ff 100%); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
 
         /* Glassmorphism Sticky Header */
-        .top-wrapper { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255, 255, 255, 0.85); box-shadow: 0 8px 32px rgba(30, 58, 138, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+        .top-wrapper { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255, 255, 255, 0.88); box-shadow: 0 8px 32px rgba(30, 58, 138, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.6); }
         .marquee-bar { background: linear-gradient(90deg, #991b1b, #ea580c, #b45309, #991b1b); background-size: 200% 200%; animation: gradientShift 6s ease infinite; color: #fef08a; padding: 6px 0; font-size: 13px; font-weight: 700; }
         @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
         .nav-container { max-width: 1150px; margin: auto; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; letter-spacing: -0.5px; }
+        .logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; }
         .logo span { color: var(--accent); }
         .nav-right { display: flex; gap: 15px; align-items: center; }
         .nav-links { display: flex; gap: 16px; align-items: center; }
         .nav-links a { text-decoration: none; color: #334155; font-weight: 600; font-size: 14px; transition: color 0.3s; }
         .nav-links a:hover { color: var(--accent); }
-        .btn-nav { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff !important; padding: 7px 16px; border-radius: 30px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4); transition: transform 0.3s; }
-        .btn-nav:hover { transform: translateY(-2px); }
+        .btn-nav { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff !important; padding: 7px 16px; border-radius: 30px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4); }
 
-        .lang-switch { display: flex; background: #e2e8f0; border-radius: 25px; padding: 3px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.08); }
+        .lang-switch { display: flex; background: #e2e8f0; border-radius: 25px; padding: 3px; }
         .lang-btn { border: none; background: transparent; padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; color: #475569; transition: all 0.3s; }
-        .lang-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3); }
+        .lang-btn.active { background: var(--primary); color: #ffffff; }
 
-        /* 4D Animated Hero Section */
+        /* 4D Hero Section */
         .hero { position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%); color: white; padding: 150px 20px 85px; text-align: center; overflow: hidden; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); }
         .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35; animation: floatOrb 8s ease-in-out infinite alternate; pointer-events: none; }
         .hero::before { width: 300px; height: 300px; background: #f97316; top: -50px; left: -50px; }
         .hero::after { width: 350px; height: 350px; background: #38bdf8; bottom: -80px; right: -50px; animation-delay: 2s; }
         @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, 25px) scale(1.15); } }
 
-        .hero-badge { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); border: 1px solid rgba(250, 204, 21, 0.5); color: #facc15; padding: 6px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 18px; letter-spacing: 0.5px; }
-        .hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 16px; line-height: 1.25; text-shadow: 0 4px 20px rgba(0,0,0,0.3); position: relative; z-index: 2; }
-        .hero h1 span { background: linear-gradient(90deg, #facc15, #fb923c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-badge { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); border: 1px solid rgba(250, 204, 21, 0.5); color: #facc15; padding: 6px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 18px; }
+        .hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 16px; line-height: 1.25; position: relative; z-index: 2; }
+        .hero h1 span { color: #facc15; }
         .hero p { font-size: 17px; color: #e2e8f0; max-width: 680px; margin: 0 auto 32px; position: relative; z-index: 2; }
         .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
-        .btn-primary { background: linear-gradient(135deg, #facc15, #eab308); color: #0f172a; padding: 13px 28px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 15px; border: none; cursor: pointer; box-shadow: 0 10px 25px rgba(250, 204, 21, 0.35); transition: all 0.3s; }
-        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(250, 204, 21, 0.5); }
-        .btn-secondary { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); border: 1.5px solid rgba(255,255,255,0.6); color: white; padding: 12px 26px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; transition: all 0.3s; }
-        .btn-secondary:hover { background: rgba(255, 255, 255, 0.25); transform: translateY(-3px); }
+        .btn-primary { background: linear-gradient(135deg, #facc15, #eab308); color: #0f172a; padding: 13px 28px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 15px; box-shadow: 0 10px 25px rgba(250, 204, 21, 0.35); transition: transform 0.3s; }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255,255,255,0.6); color: white; padding: 12px 26px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; transition: transform 0.3s; }
+        .btn-secondary:hover { transform: translateY(-3px); }
 
-        /* 3D Depth Cards & Sections */
+        /* 3D Depth Cards */
         section { padding: 65px 20px; max-width: 1150px; margin: auto; }
         .section-title { text-align: center; margin-bottom: 42px; }
         .section-title h2 { font-size: 30px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
@@ -63,8 +60,8 @@
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
 
-        .card-3d { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); padding: 30px 25px; border-radius: 22px; box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255,255,255,0.9); border: 1px solid rgba(226, 232, 240, 0.8); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
-        .card-3d:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 22px 45px rgba(30, 58, 138, 0.14); }
+        .card-3d { background: rgba(255, 255, 255, 0.95); padding: 30px 25px; border-radius: 22px; box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08); border: 1px solid rgba(226, 232, 240, 0.9); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+        .card-3d:hover { transform: translateY(-8px); box-shadow: 0 22px 45px rgba(30, 58, 138, 0.14); }
         .card-yellow { border-top: 5px solid var(--gold); }
         .card-blue { border-top: 5px solid #2563eb; }
         .card-3d h3 { font-size: 21px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
@@ -73,19 +70,17 @@
         .card-3d ul li::before { content: "✦ "; color: var(--accent); font-weight: bold; }
 
         /* Leadership Cards */
-        .leader-card { position: relative; padding-top: 42px; text-align: center; border: 2px solid rgba(250, 204, 21, 0.6); }
-        .leader-badge { background: linear-gradient(135deg, #1e3a8a, #312e81); color: #facc15; padding: 5px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3); }
-        .avatar-ring { width: 105px; height: 105px; margin: 0 auto 14px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #f97316, #facc15); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25); }
+        .leader-card { position: relative; padding-top: 42px; text-align: center; border: 2px solid rgba(250, 204, 21, 0.65); }
+        .leader-badge { background: linear-gradient(135deg, #1e3a8a, #312e81); color: #facc15; padding: 5px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+        .avatar-ring { width: 105px; height: 105px; margin: 0 auto 14px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #f97316, #facc15); }
         .avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #e2e8f0; display: flex; align-items: center; justify-content: center; }
         .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
 
         /* Gallery */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-        .photo-box { background: white; height: 220px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; font-weight: 600; border: 2px dashed #cbd5e1; text-align: center; padding: 10px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: transform 0.3s; }
-        .photo-box:hover { transform: scale(1.03); }
+        .photo-box { background: white; height: 220px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; font-weight: 600; border: 2px dashed #cbd5e1; text-align: center; padding: 10px; overflow: hidden; }
         .photo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 
-        /* Mobile Perfect Optimization */
         @media (max-width: 768px) {
             .nav-container { flex-direction: column; padding: 8px 12px; gap: 8px; }
             .logo { font-size: 18px; }
@@ -103,11 +98,10 @@
     </style>
 </head>
 <body>
-    <!-- Fixed Glass Header -->
     <div class="top-wrapper">
         <div class="marquee-bar">
             <marquee direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
-                📢 प्रवेश सुरू २०२६-२७! लवकरात लवकर प्रवेश घ्या — शिवांश ज्युनिअर स्कूल आणि कोचिंग क्लासेस, लातूर. संपर्क: +91 9623435500 🎓
+                📢 प्रवेश सुरू २०२६-२७! आजच प्रवेश निश्चित करा — शिवांश ज्युनिअर स्कूल व कोचिंग क्लासेस, लातूर. संपर्क: +91 9623435500 🎓
             </marquee>
         </div>
         <nav>
@@ -130,152 +124,103 @@
         </nav>
     </div>
 
-    <!-- 4D Hero Section -->
     <div id="home" class="hero">
         <span class="hero-badge" data-en="✨ Admissions Open 2026-27" data-mr="✨ प्रवेश सुरू २०२६-२७">✨ प्रवेश सुरू २०२६-२७</span>
         <h1 data-en="Shivansh Junior School & <span>Coaching Classes</span>" data-mr="शिवांश ज्युनिअर स्कूल आणि <span>कोचिंग क्लासेस</span>">शिवांश ज्युनिअर स्कूल आणि <span>कोचिंग क्लासेस</span></h1>
-        <p data-en="Shaping Young Minds for a Brighter Tomorrow. Joyful pre-primary education and result-oriented coaching classes in Latur." data-mr="उज्ज्वल भविष्यासाठी विद्यार्थ्यांची भक्कम जडणघडण. खेळातून आनंददायी शिक्षण आणि उत्तम निकालाची परंपरा असणारे लातूरमधील विश्वासार्ह केंद्र.">उज्ज्वल भविष्यासाठी विद्यार्थ्यांची भक्कम जडणघडण. खेळातून आनंददायी शिक्षण आणि उत्तम निकालाची परंपरा असणारे लातूरमधील विश्वासार्ह केंद्र.</p>
+        <p data-en="Building strong foundations through joyful pre-primary learning and focused school coaching in Latur." data-mr="लातूरमधील विश्वासार्ह शैक्षणिक केंद्र — खेळातून आनंददायी पूर्व-प्राथमिक शिक्षण आणि १ ली ते १० वी साठी उत्तम मार्गदर्शन.">लातूरमधील विश्वासार्ह शैक्षणिक केंद्र — खेळातून आनंददायी पूर्व-प्राथमिक शिक्षण आणि १ ली ते १० वी साठी उत्तम मार्गदर्शन.</p>
         <div class="hero-btns">
-            <a href="https://wa.me" target="_blank" class="btn-primary" data-en="📲 WhatsApp Enquiry" data-mr="📲 व्हॉट्सअ‍ॅपवर प्रवेश चौकशी करा">📲 व्हॉट्सअ‍ॅपवर प्रवेश चौकशी करा</a>
+            <a href="https://wa.me" target="_blank" class="btn-primary" data-en="📲 WhatsApp Enquiry" data-mr="📲 व्हॉट्सअ‍ॅपवर चौकशी करा">📲 व्हॉट्सअ‍ॅपवर चौकशी करा</a>
             <a href="#academics" class="btn-secondary" data-en="Explore Courses →" data-mr="कोर्सेस पहा →">कोर्सेस पहा →</a>
         </div>
     </div>
 
-    <!-- About Section -->
     <section id="about">
         <div class="section-title">
             <h2 data-en="About Our Institution" data-mr="आमच्या संस्थेबद्दल">आमच्या संस्थेबद्दल</h2>
             <div class="underline"></div>
         </div>
         <div class="card-3d">
-            <h3 data-en="Nurturing Curiosity & Academic Excellence" data-mr="गुणवत्तापूर्ण शिक्षण आणि वैयक्तिक लक्ष">गुणवत्तापूर्ण शिक्षण आणि वैयक्तिक लक्ष</h3>
-            <p style="color: #475569; margin-bottom: 12px;" data-en="We provide a safe, joyful, and stimulating environment for Junior School kids while building a strong academic foundation through our Coaching Classes." data-mr="लहान मुलांसाठी सुरक्षित व आनंददायी वातावरण आणि शालेय विद्यार्थ्यांचा पाया पक्का करण्यासाठी आम्ही विशेष कोचिंग क्लासेस चालवतो.">लहान मुलांसाठी सुरक्षित व आनंददायी वातावरण आणि शालेय विद्यार्थ्यांचा पाया पक्का करण्यासाठी आम्ही विशेष कोचिंग क्लासेस चालवतो.</p>
+            <h3 data-en="Quality Education & Individual Care" data-mr="दर्जेदार शिक्षण आणि वैयक्तिक लक्ष">दर्जेदार शिक्षण आणि वैयक्तिक लक्ष</h3>
+            <p style="color: #475569; margin-bottom: 12px;" data-en="A safe, happy learning space for kids and structured academic coaching for school students." data-mr="लहान मुलांसाठी सुरक्षित व आनंददायी वातावरण आणि शालेय विद्यार्थ्यांचा पाया पक्का करणारे मार्गदर्शन.">लहान मुलांसाठी सुरक्षित व आनंददायी वातावरण आणि शालेय विद्यार्थ्यांचा पाया पक्का करणारे मार्गदर्शन.</p>
             <ul>
-                <li data-en="Experienced & Caring Faculty" data-mr="अनुभवी आणि प्रेमळ शिक्षक वर्ग">अनुभवी आणि प्रेमळ शिक्षक वर्ग</li>
-                <li data-en="Personal Attention with Small Batch Sizes" data-mr="मर्यादित विद्यार्थी संख्या आणि प्रत्येक मुलाकडे वैयक्तिक लक्ष">मर्यादित विद्यार्थी संख्या आणि प्रत्येक मुलाकडे वैयक्तिक लक्ष</li>
-                <li data-en="Activity-Based Learning & Regular Weekly Tests" data-mr="उपक्रमातून शिक्षण आणि दर आठवड्याला सराव चाचण्या">उपक्रमातून शिक्षण आणि दर आठवड्याला सराव चाचण्या</li>
-                <li data-en="Regular Parent-Teacher Progress Updates" data-mr="पालक-शिक्षक नियमित संवाद व प्रगती अहवाल">पालक-शिक्षक नियमित संवाद व प्रगती अहवाल</li>
+                <li data-en="Experienced & Dedicated Teachers" data-mr="अनुभवी आणि प्रेमळ शिक्षक वर्ग">अनुभवी आणि प्रेमळ शिक्षक वर्ग</li>
+                <li data-en="Small Batches for Personal Attention" data-mr="मर्यादित विद्यार्थी संख्या आणि वैयक्तिक लक्ष">मर्यादित विद्यार्थी संख्या आणि वैयक्तिक लक्ष</li>
+                <li data-en="Activity Learning & Weekly Tests" data-mr="उपक्रमाधारित शिक्षण व साप्ताहिक सराव चाचण्या">उपक्रमाधारित शिक्षण व साप्ताहिक सराव चाचण्या</li>
+                <li data-en="Regular Parent Progress Updates" data-mr="पालकांशी नियमित संवाद व प्रगती अहवाल">पालकांशी नियमित संवाद व प्रगती अहवाल</li>
             </ul>
         </div>
     </section>
-
-    <!-- Leadership & Mentors (3 Cards - Chakrupe Wada Style) -->
-    <section id="leadership">
-        <div class="section-title">
-            <h2 data-en="Our Leadership & Mentors" data-mr="आमचे नेतृत्व आणि मार्गदर्शक">आमचे नेतृत्व आणि मार्गदर्शक</h2>
-            <div class="underline"></div>
-        </div>
-        <div class="grid-3">
-            <!-- १. स्वाती चक्रुपे -->
-            <div class="card-3d leader-card">
-                <span class="leader-badge" data-en="👩‍🏫 Director & Principal" data-mr="👩‍🏫 संचालिका व मुख्याध्यापिका">👩‍🏫 संचालिका व मुख्याध्यापिका</span>
-                <div class="avatar-ring"><div class="avatar-inner"><img src="swati.jpg" alt="Swati Chakrupe" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:30px;color:#1e3a8a;font-weight:800;\'>स्व</span>';"></div></div>
-                <h3 data-en="Swati Chakrupe" data-mr="स्वाती चक्रुपे">स्वाती चक्रुपे</h3>
-                <p style="color: #2563eb; font-weight: 700; font-size: 13.5px; margin-bottom: 8px;" data-en="Founder & Academic Head • Latur" data-mr="संस्थापक व शैक्षणिक प्रमुख • लातूर">संस्थापक व शैक्षणिक प्रमुख • लातूर</p>
-                <p style="color: #475569; font-size: 14px;" data-en="Dedicated to nurturing young minds with joyful pre-primary education and strong values." data-mr="खेळातून आनंददायी पूर्व-प्राथमिक शिक्षण आणि संस्कारक्षम पिढी घडवण्यासाठी कटिबद्ध.">खेळातून आनंददायी पूर्व-प्राथमिक शिक्षण आणि संस्कारक्षम पिढी घडवण्यासाठी कटिबद्ध.</p>
-            </div>
-
-            <!-- २. शाम चक्रुपे -->
-            <div class="card-3d leader-card">
-                <span class="leader-badge" data-en="🎓 Senior Mentor" data-mr="🎓 मार्गदर्शक व सल्लागार">🎓 मार्गदर्शक व सल्लागार</span>
-                <div class="avatar-ring"><div class="avatar-inner"><img src="sham.jpg" alt="Sham Chakrupe" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:30px;color:#1e3a8a;font-weight:800;\'>शा</span>';"></div></div>
-                <h3 data-en="Sham Chakrupe" data-mr="शाम चक्रुपे">शाम चक्रुपे</h3>
-                <p style="color: #2563eb; font-weight: 700; font-size: 13.5px; margin-bottom: 8px;" data-en="Management & Student Guidance" data-mr="व्यवस्थापन व विद्यार्थी मार्गदर्शन">व्यवस्थापन व विद्यार्थी मार्गदर्शन</p>
-                <p style="color: #475569; font-size: 14px;" data-en="Focused on overall student development, discipline, and supportive learning." data-mr="विद्यार्थ्यांचा सर्वांगीण विकास, शिस्त आणि उत्तम शैक्षणिक वातावरण निर्मितीसाठी कार्यरत.">विद्यार्थ्यांचा सर्वांगीण विकास, शिस्त आणि उत्तम शैक्षणिक वातावरण निर्मितीसाठी कार्यरत.</p>
-            </div>
-
-            <!-- ३. गोडभरले -->
-            <div class="card-3d leader-card">
-                <span class="leader-badge" data-en="📚 Senior Faculty" data-mr="📚 प्रमुख मार्गदर्शक">📚 प्रमुख मार्गदर्शक</span>
-                <div class="avatar-ring"><div class="avatar-inner"><img src="godbharle.jpg" alt="Godbharle" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:30px;color:#1e3a8a;font-weight:800;\'>गो</span>';"></div></div>
-                <h3 data-en="X Godbharle" data-mr="एक्स गोडभरले">एक्स गोडभरले</h3>
-                <p style="color: #2563eb; font-weight: 700; font-size: 13.5px; margin-bottom: 8px;" data-en="Coaching & Exam Strategy" data-mr="कोचिंग व परीक्षा नियोजन">कोचिंग व परीक्षा नियोजन</p>
-                <p style="color: #475569; font-size: 14px;" data-en="Guiding school students for board exam success with concept clarity and weekly tests." data-mr="१ ली ते १० वीच्या विद्यार्थ्यांची संकल्पना स्पष्टता आणि बोर्ड परीक्षेच्या यशासाठी विशेष मार्गदर्शन.">१ ली ते १० वीच्या विद्यार्थ्यांची संकल्पना स्पष्टता आणि बोर्ड परीक्षेच्या यशासाठी विशेष मार्गदर्शन.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Academics Section -->
+    <!-- कोर्सेस व शैक्षणिक विभाग -->
     <section id="academics">
         <div class="section-title">
-            <h2 data-en="Our Academic Programs" data-mr="आमचे शैक्षणिक उपक्रम व कोर्सेस">आमचे शैक्षणिक उपक्रम व कोर्सेस</h2>
+            <h2 data-en="Academic Programs" data-mr="शैक्षणिक विभाग व कोर्सेस">शैक्षणिक विभाग व कोर्सेस</h2>
             <div class="underline"></div>
         </div>
         <div class="grid-2">
             <div class="card-3d card-yellow">
-                <h3 data-en="🎨 Junior School (Pre-Primary)" data-mr="🎨 ज्युनिअर स्कूल (पूर्व-प्राथमिक)">🎨 ज्युनिअर स्कूल (पूर्व-प्राथमिक)</h3>
-                <p style="color: #475569;" data-en="Play-way method focusing on motor skills, communication, and joyful early education." data-mr="खेळातून शिक्षण पद्धतीने मुलांचा बौद्धिक आणि भाषिक विकास.">खेळातून शिक्षण पद्धतीने मुलांचा बौद्धिक आणि भाषिक विकास.</p>
+                <h3 data-en="🎨 Pre-Primary School" data-mr="🎨 पूर्व-प्राथमिक विभाग">🎨 पूर्व-प्राथमिक विभाग</h3>
                 <ul>
-                    <li data-en="Playgroup (2+ Years)" data-mr="प्लेग्रुप (वय २+ वर्षे)">प्लेग्रुप (वय २+ वर्षे)</li>
-                    <li data-en="Nursery (3+ Years)" data-mr="नर्सरी (वय ३+ वर्षे)">नर्सरी (वय ३+ वर्षे)</li>
-                    <li data-en="Junior KG & Senior KG" data-mr="ज्युनिअर के.जी. आणि सिनिअर के.जी.">ज्युनिअर के.जी. आणि सिनिअर के.जी.</li>
+                    <li data-en="Playgroup (2+ Yrs)" data-mr="प्लेग्रुप (२+ वर्षे)">प्लेग्रुप (२+ वर्षे)</li>
+                    <li data-en="Nursery (3+ Yrs)" data-mr="नर्सरी (३+ वर्षे)">नर्सरी (३+ वर्षे)</li>
+                    <li data-en="Jr. KG & Sr. KG" data-mr="ज्युनिअर के.जी. आणि सिनिअर के.जी.">ज्युनिअर के.जी. आणि सिनिअर के.जी.</li>
                 </ul>
             </div>
             <div class="card-3d card-blue">
-                <h3 data-en="📚 Coaching Classes (1st to 10th)" data-mr="📚 कोचिंग क्लासेस (१ ली ते १० वी)">📚 कोचिंग क्लासेस (१ ली ते १० वी)</h3>
----
+                <h3 data-en="📚 Coaching (1st to 10th)" data-mr="📚 कोचिंग क्लासेस (१ ली ते १० वी)">📚 कोचिंग क्लासेस (१ ली ते १० वी)</h3>
+                <ul>
+                    <li data-en="1st to 4th (All Subjects)" data-mr="१ ली ते ४ थी (सर्व विषय)">१ ली ते ४ थी (सर्व विषय)</li>
+                    <li data-en="5th to 7th (Maths, Sci, Eng)" data-mr="५ वी ते ७ वी (गणित, विज्ञान, इंग्रजी)">५ वी ते ७ वी (गणित, विज्ञान, इंग्रजी)</li>
+                    <li data-en="8th to 10th (Board Special)" data-mr="८ वी ते १० वी (बोर्ड परीक्षा विशेष)">८ वी ते १० वी (बोर्ड परीक्षा विशेष)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
-### भाग ३ (Part 3 of 3): ३-कॉलम फूटर, गुगल मॅप आणि JavaScript
-
-```html
-    <!-- 3-Column Premium Footer (Chakrupe Wada Style) -->
-    <footer id="contact" style="background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%); color: white; padding: 55px 20px 60px; border-top: 4px solid #facc15;">
+    <!-- फोटो गॅलरी -->
+    <section id="gallery">
+        <div class="section-title">
+            <h2 data-en="Photo Gallery" data-mr="फोटो गॅलरी">फोटो गॅलरी</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="photo-box"><img src="photo1.jpg" alt="Photo 1" onerror="this.style.display='none'; this.parentElement.innerHTML='📸 Photo 1';"></div>
+            <div class="photo-box"><img src="photo2.jpg" alt="Photo 2" onerror="this.style.display='none'; this.parentElement.innerHTML='📸 Photo 2';"></div>
+            <div class="photo-box"><img src="photo3.jpg" alt="Photo 3" onerror="this.style.display='none'; this.parentElement.innerHTML='📸 Photo 3';"></div>
+        </div>
+    </section>
+    <!-- ३-कॉलम प्रिमियम फूटर -->
+    <footer id="contact" style="background: linear-gradient(180deg, #0f172a, #1e1b4b); color: white; padding: 50px 20px; border-top: 4px solid #facc15;">
         <div style="max-width: 1150px; margin: auto;">
             <div class="grid-3">
-                <!-- १. डावा बॉक्स -->
-                <div style="background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 20px; padding: 28px 22px; display: flex; flex-direction: column; justify-content: center; text-align: center;">
-                    <h3 style="color: #facc15; font-size: 21px; margin-bottom: 12px;" data-en="॥ Shivansh Academy ॥" data-mr="॥ शिवांश अकॅडमी ॥">॥ शिवांश अकॅडमी ॥</h3>
-                    <p style="color: #e2e8f0; font-size: 14.5px; line-height: 1.7;" data-en="Shivansh Junior School & Coaching Classes — Dedicated to shaping young minds with personal attention and strong academic excellence (Pre-Primary to 10th)." data-mr="शिवांश ज्युनिअर स्कूल आणि कोचिंग क्लासेस — पूर्व-प्राथमिक (प्लेग्रुप ते के.जी.) आणि इयत्ता १ ली ते १० वी (मराठी, सेमी इंग्रजी, CBSE व ICSE माध्यम) विद्यार्थ्यांच्या उज्ज्वल यशासाठी कटिबद्ध.">
-                        शिवांश ज्युनिअर स्कूल आणि कोचिंग क्लासेस — पूर्व-प्राथमिक (प्लेग्रुप ते के.जी.) आणि इयत्ता १ ली ते १० वी (मराठी, सेमी इंग्रजी, CBSE व ICSE माध्यम) विद्यार्थ्यांच्या उज्ज्वल यशासाठी कटिबद्ध.
-                    </p>
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(250,204,21,0.4); border-radius: 20px; padding: 25px; text-align: center;">
+                    <h3 style="color: #facc15; margin-bottom: 10px;" data-en="॥ Shivansh Academy ॥" data-mr="॥ शिवांश अकॅडमी ॥">॥ शिवांश अकॅडमी ॥</h3>
+                    <p style="color: #e2e8f0; font-size: 14px;" data-en="Quality pre-primary school & 1st-10th coaching in Latur." data-mr="लातूरमधील दर्जेदार पूर्व-प्राथमिक शाळा आणि १ ली ते १० वी कोचिंग क्लासेस.">लातूरमधील दर्जेदार पूर्व-प्राथमिक शाळा आणि १ ली ते १० वी कोचिंग क्लासेस.</p>
                 </div>
 
-                <!-- २. मधला बॉक्स: थेट Google Map -->
-                <div style="background: white; border: 3px solid #facc15; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.35); text-align: center; padding-bottom: 10px;">
-                    <iframe id="liveMap" width="100%" height="215" style="border:0; display: block;" allowfullscreen="" loading="lazy"></iframe>
-                    <a href="https://maps.app.goo.gl/eUt37u7TsHDPf5cH8" target="_blank" style="background: #facc15; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: 800; font-size: 13px; margin-top: 8px; display: inline-block;" data-en="🗺️ Open Exact Location" data-mr="🗺️ गुगल मॅपवर अचूक पत्ता पहा">
-                        🗺️ गुगल मॅपवर अचूक पत्ता पहा
-                    </a>
+                <div style="background: white; border: 3px solid #facc15; border-radius: 20px; overflow: hidden; text-align: center; padding-bottom: 10px;">
+                    <iframe id="liveMap" width="100%" height="200" style="border:0; display: block;" loading="lazy"></iframe>
+                    <a href="https://goo.gl" target="_blank" style="background: #facc15; color: #0f172a; padding: 6px 16px; border-radius: 20px; text-decoration: none; font-weight: 800; font-size: 13px; margin-top: 8px; display: inline-block;" data-en="🗺️ Open Exact Location" data-mr="🗺️ गुगल मॅपवर पत्ता पहा">🗺️ गुगल मॅपवर पत्ता पहा</a>
                 </div>
 
-                <!-- ३. उजवा बॉक्स -->
-                <div style="background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 20px; padding: 28px 22px; display: flex; flex-direction: column; justify-content: center; text-align: center;">
-                    <h3 style="color: #facc15; font-size: 20px; margin-bottom: 10px;" data-en="Address & Contact" data-mr="पत्ता व संपर्क">पत्ता व संपर्क</h3>
-                    <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6; margin-bottom: 12px;" data-en="📍 Behind Matoshree Hospital, Beside Panchavati Hanuman Temple, Ward No. 5, Latur." data-mr="📍 मातोश्री हॉस्पिटलच्या मागे, पंचवटी हनुमान मंदिराच्या बाजूला, प्र. नं. ५, लातूर.">
-                        📍 मातोश्री हॉस्पिटलच्या मागे, पंचवटी हनुमान मंदिराच्या बाजूला, प्र. नं. ५, लातूर.
-                    </p>
-                    <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
-                        <a href="tel:+919623435500" style="background: rgba(249, 115, 22, 0.25); border: 1px solid #facc15; color: #facc15; padding: 8px 22px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 15px;">📞 +91 9623435500</a>
-                        <a href="tel:+919307420865" style="color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600;">📞 +91 9307420865</a>
-                    </div>
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(250,204,21,0.4); border-radius: 20px; padding: 25px; text-align: center;">
+                    <h3 style="color: #facc15; margin-bottom: 10px;" data-en="Contact Us" data-mr="पत्ता व संपर्क">पत्ता व संपर्क</h3>
+                    <p style="color: #e2e8f0; font-size: 13.5px; margin-bottom: 12px;" data-en="Behind Matoshree Hospital, Near Panchavati Hanuman Mandir, Ward 5, Latur." data-mr="मातोश्री हॉस्पिटलमागे, पंचवटी हनुमान मंदिराजवळ, प्र. क्र. ५, लातूर.">मातोश्री हॉस्पिटलमागे, पंचवटी हनुमान मंदिराजवळ, प्र. क्र. ५, लातूर.</p>
+                    <a href="tel:+919623435500" style="background: rgba(249,115,22,0.25); border: 1px solid #facc15; color: #facc15; padding: 7px 20px; border-radius: 20px; text-decoration: none; font-weight: 700; display: inline-block;">📞 +91 9623435500</a>
                 </div>
             </div>
-
-            <!-- Pill Navigation -->
-            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 32px;">
-                <a href="#home" style="background: white; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 13px;" data-en="Home" data-mr="मुख्य पान">मुख्य पान</a>
-                <a href="#about" style="background: white; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 13px;" data-en="About" data-mr="संस्था">संस्था</a>
-                <a href="#leadership" style="background: white; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 13px;" data-en="Mentors" data-mr="मार्गदर्शक">मार्गदर्शक</a>
-                <a href="#academics" style="background: white; color: #0f172a; padding: 7px 18px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 13px;" data-en="Courses" data-mr="कोर्सेस">कोर्सेस</a>
-            </div>
-            <p style="text-align: center; color: #94a3b8; font-size: 12.5px; margin-top: 20px;">© 2026 Shivansh Junior School & Coaching Classes, Latur | सर्व हक्क राखीव</p>
+            <p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 25px;">© 2026 Shivansh Academy, Latur</p>
         </div>
     </footer>
 
     <script>
     window.addEventListener('DOMContentLoaded', function() {
-        var mapFrame = document.getElementById('liveMap');
-        if (mapFrame) {
-            mapFrame.src = "https://maps.google" + ".com/maps?q=Panchavati+Hanuman+Mandir+Latur&t=&z=16&ie=UTF8&iwloc=&output=embed";
-        }
+        var m = document.getElementById('liveMap');
+        if (m) m.src = "https://maps.google" + ".com/maps?q=Panchavati+Hanuman+Mandir+Latur&t=&z=16&ie=UTF8&iwloc=&output=embed";
     });
-
-    function setLang(lang) {
-        document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
-            el.innerHTML = el.getAttribute('data-' + lang);
-        });
-        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-        document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+    function setLang(l) {
+        document.querySelectorAll('[data-' + l + ']').forEach(el => el.innerHTML = el.getAttribute('data-' + l));
+        document.getElementById('btn-en').classList.toggle('active', l === 'en');
+        document.getElementById('btn-mr').classList.toggle('active', l === 'mr');
     }
     </script>
 </body>

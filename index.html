@@ -103,6 +103,17 @@
             .hero h1 { font-size: 25px; }
             .btn-primary, .btn-secondary { width: 100%; }
         }
+                    /* 3D Scroll Reveal Animation */
+        .reveal-3d {
+            opacity: 0;
+            transform: translateY(35px) scale(0.96);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-3d.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
     </style>
 
 </head>
@@ -630,6 +641,21 @@
                 document.getElementById('zoomedImg').src = this.src;
                 document.getElementById('imgZoomModal').style.display = 'flex';
             });
+        });
+        // 3D Scroll Reveal Effect (सर्व कार्ड्स व सेक्शनसाठी)
+        window.addEventListener('DOMContentLoaded', function() {
+            var targets = document.querySelectorAll('section, .card-3d');
+            targets.forEach(function(el) { el.classList.add('reveal-3d'); });
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            targets.forEach(function(el) { observer.observe(el); });
         });
 
     </script>

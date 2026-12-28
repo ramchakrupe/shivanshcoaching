@@ -488,7 +488,7 @@
                     "मर्यादित विद्यार्थी संख्या असल्यामुळे प्रत्येक मुलाकडे शिक्षक स्वतः लक्ष देतात. मुलांची उपस्थिती आणि प्रगती पालकांना नियमित कळवली जाते."
                 </p>
                 <div style="border-top: 1px solid #e2e8f0; padding-top: 10px;">
-                    <strong style="color: #0f172a; font-size: 14.5px; display: block;" data-en="Mrs. ABC Suryawanshi" data-mr="सौ. ABC सूर्यवंशी">सौ. ABC पूजा सूर्यवंशी</strong>
+                    <strong style="color: #0f172a; font-size: 14.5px; display: block;" data-en="Mrs. ABC Suryawanshi" data-mr="सौ. ABC सूर्यवंशी">सौ. ABC सूर्यवंशी</strong>
                     <span style="color: #64748b; font-size: 12px;" data-en="Parent (5th Std Coaching, Latur)" data-mr="पालक (इयत्ता ५ वी कोचिंग, लातूर)">पालक (इयत्ता ५ वी कोचिंग, लातूर)</span>
                 </div>
             </div>
@@ -521,9 +521,10 @@
     <div style="position: fixed; bottom: 18px; right: 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 1500;">
         
         <!-- १. वरचे शिवांश AI मित्र बटण -->
-        <button onclick="toggleShivanshAI()" style="background: linear-gradient(135deg, #1e3a8a, #4338ca); color: #facc15; border: 2px solid #facc15; padding: 9px 16px; border-radius: 50px; font-weight: 800; font-size: 13.5px; box-shadow: 0 6px 18px rgba(30, 58, 138, 0.45); cursor: pointer; display: flex; align-items: center; gap: 6px;">
+             <button onclick="toggleShivanshAI()" style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f172a; border: 2px solid #ffffff; padding: 9px 18px; border-radius: 50px; font-weight: 800; font-size: 13.5px; box-shadow: 0 6px 20px rgba(250, 204, 21, 0.5); cursor: pointer; display: flex; align-items: center; gap: 6px;">
             ✨ शिवांश AI मित्र
         </button>
+
 
         <!-- २. खालची Enquiry आणि WhatsApp बटणे -->
         <div style="display: flex; gap: 8px;">
@@ -803,5 +804,85 @@
         }
 
     </script>
+        <!-- शिवांश AI चॅटबॉट बॉक्स (उजव्या बाजूने उघडणारा) -->
+    <div id="shivanshAIModal" style="display: none; position: fixed; bottom: 115px; right: 18px; width: 340px; max-width: calc(100vw - 36px); background: #ffffff; border-radius: 22px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.45); border: 2px solid #1e3a8a; z-index: 4200; overflow: hidden; flex-direction: column;">
+        <div style="background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #facc15;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 34px; height: 34px; background: #facc15; color: #0f172a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold;">🤖</div>
+                <div>
+                    <div style="font-weight: 800; font-size: 14.5px; color: #facc15;">शिवांश अकॅडमी AI</div>
+                    <div style="font-size: 11px; color: #cbd5e1;">प्रवेश व कोर्सेस माहिती सहाय्यक</div>
+                </div>
+            </div>
+            <button onclick="toggleShivanshAI()" style="background: none; border: none; color: #facc15; font-size: 24px; font-weight: bold; cursor: pointer;">&times;</button>
+        </div>
+
+        <div id="aiChatBody" style="padding: 14px; height: 220px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.5; text-align: left;">
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e293b; padding: 10px 12px; border-radius: 14px; border-top-left-radius: 2px;">
+                नमस्कार! 🙏 मी <strong>शिवांश AI मित्र</strong> आहे. खालील बटणांवर क्लिक करा किंवा तुमचा प्रश्न विचारा:
+            </div>
+        </div>
+
+        <div style="padding: 8px 10px; background: #f1f5f9; border-top: 1px solid #e2e8f0; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;">
+            <button onclick="askQuickFAQ('कोणते वर्ग व माध्यम आहेत?')" style="background: white; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 15px; font-size: 11.5px; font-weight: 700; color: #1e3a8a; cursor: pointer;">📚 वर्ग व माध्यम</button>
+            <button onclick="askQuickFAQ('बॅचच्या वेळा काय आहेत?')" style="background: white; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 15px; font-size: 11.5px; font-weight: 700; color: #1e3a8a; cursor: pointer;">🕒 बॅचच्या वेळा</button>
+            <button onclick="askQuickFAQ('पत्ता व संपर्क नंबर काय आहे?')" style="background: white; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 15px; font-size: 11.5px; font-weight: 700; color: #1e3a8a; cursor: pointer;">📍 पत्ता व संपर्क</button>
+            <button onclick="askQuickFAQ('चाचणी व अभ्यास पद्धत कशी आहे?')" style="background: white; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 15px; font-size: 11.5px; font-weight: 700; color: #1e3a8a; cursor: pointer;">✍️ चाचणी पद्धत</button>
+            <button onclick="askQuickFAQ('प्रवेश व फी माहिती कशी मिळेल?')" style="background: white; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 15px; font-size: 11.5px; font-weight: 700; color: #1e3a8a; cursor: pointer;">💰 प्रवेश व फी</button>
+        </div>
+
+        <form onsubmit="handleAIInput(event)" style="display: flex; padding: 8px; background: white; border-top: 1px solid #e2e8f0; gap: 6px;">
+            <input type="text" id="aiUserInput" placeholder="तुमचा प्रश्न येथे लिहा..." style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 13px; outline: none;">
+            <button type="submit" style="background: #1e3a8a; color: #facc15; border: none; width: 36px; height: 36px; border-radius: 50%; font-weight: bold; cursor: pointer;">➤</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleShivanshAI() {
+            var box = document.getElementById('shivanshAIModal');
+            if (box) {
+                box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+            }
+        }
+        function askQuickFAQ(question) {
+            addAIMessage(question, 'user');
+            setTimeout(function() { addAIMessage(getShivanshReply(question), 'bot'); }, 250);
+        }
+        function handleAIInput(e) {
+            e.preventDefault();
+            var inp = document.getElementById('aiUserInput');
+            var q = inp.value.trim();
+            if (!q) return;
+            inp.value = '';
+            askQuickFAQ(q);
+        }
+        function addAIMessage(text, sender) {
+            var body = document.getElementById('aiChatBody');
+            var div = document.createElement('div');
+            div.style.cssText = (sender === 'user')
+                ? "background: #1e3a8a; color: white; padding: 8px 12px; border-radius: 14px; border-bottom-right-radius: 2px; align-self: flex-end; max-width: 85%;"
+                : "background: #eff6ff; border: 1px solid #bfdbfe; color: #1e293b; padding: 10px 12px; border-radius: 14px; border-top-left-radius: 2px; align-self: flex-start; max-width: 92%;";
+            div.innerHTML = text;
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+        }
+        function getShivanshReply(q) {
+            var t = q.toLowerCase();
+            if (t.includes('वर्ग') || t.includes('माध्यम') || t.includes('board') || t.includes('class')) {
+                return "📚 <strong>उपलब्ध वर्ग व माध्यम:</strong><br>• <strong>ज्युनिअर स्कूल:</strong> प्लेग्रुप (२+ वर्षे), नर्सरी, ज्युनिअर के.जी. व सिनिअर के.जी.<br>• <strong>कोचिंग:</strong> इयत्ता १ ली ते १० वी (मराठी, सेमी-इंग्रजी, CBSE व ICSE माध्यम).";
+            } else if (t.includes('वेळ') || t.includes('time') || t.includes('batch')) {
+                return "🕒 <strong>बॅचच्या वेळा (सोम ते शनि):</strong><br>• <strong>ज्युनिअर स्कूल:</strong> सकाळी ०९:०० ते दुपारी १२:००.<br>• <strong>कोचिंग (१ ली ते १० वी):</strong> शाळेनुसार सकाळ व संध्याकाळच्या बॅचेस.";
+            } else if (t.includes('पत्ता') || t.includes('कुठे') || t.includes('address') || t.includes('संपर्क')) {
+                return "📍 <strong>पत्ता:</strong> मातोश्री हॉस्पिटलमागे, पंचवटी हनुमान मंदिराजवळ, प्र. क्र. ५, लातूर.<br>📞 <strong>संपर्क:</strong> +91 9623435500 / +91 9307420865";
+            } else if (t.includes('चाचणी') || t.includes('test') || t.includes('अभ्यास')) {
+                return "✍️ <strong>अभ्यास व चाचणी पद्धत:</strong><br>• मर्यादित विद्यार्थी संख्या व वैयक्तिक लक्ष.<br>• हस्तलिखित नोट्स आणि दर आठवड्याला सराव चाचण्या.<br>• पालकांना नियमित प्रगती अहवाल कळवला जातो.";
+            } else if (t.includes('फी') || t.includes('fee') || t.includes('प्रवेश')) {
+                return "🎓 <strong>२०२६-२७ प्रवेश सुरू आहेत!</strong><br>फी व प्रवेशासाठी <a href='tel:+919623435500' style='color:#1d4ed8; font-weight:bold;'>+91 9623435500</a> वर कॉल करा किंवा खालील <strong>Enquiry / WhatsApp</strong> बटणावर क्लिक करा.";
+            } else {
+                return "अधिक माहितीसाठी कृपया <strong>+91 9623435500</strong> वर संपर्क साधा किंवा खालील <strong>Enquiry</strong> बटणावर क्लिक करा! 😊";
+            }
+        }
+    </script>
+
 </body>
 </html>

@@ -277,6 +277,38 @@
       ]
     }
     </script>
+    <style>
+        /* Clean Dropdown Sub-Menu */
+        .nav-links { overflow: visible !important; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 120%;
+            left: 0;
+            min-width: 205px;
+            background: #0f172a;
+            border: 1.5px solid #facc15;
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+            z-index: 3000;
+            text-align: left;
+        }
+        .dropdown-content a {
+            display: block !important;
+            padding: 8px 12px !important;
+            color: #ffffff !important;
+            font-size: 13px !important;
+            border-radius: 8px !important;
+            white-space: nowrap;
+        }
+        .dropdown-content a:hover { background: rgba(250, 204, 21, 0.2) !important; color: #fde047 !important; }
+        .dropdown:hover .dropdown-content, .dropdown.open .dropdown-content { display: block; }
+        @media (max-width: 768px) {
+            .dropdown-content { left: auto; right: 0; min-width: 190px; }
+        }
+    </style>
 
 </head>
 <body>
@@ -291,12 +323,40 @@
                     🎓 Shivansh <span>Academy</span>
                 </a>
                 <div class="nav-right">
-                    <div class="nav-links">
+                                        <div class="nav-links">
                         <a href="#home" data-en="Home" data-mr="मुख्य पान">मुख्य पान</a>
                         <a href="#about" data-en="About" data-mr="संस्था">संस्था</a>
                         <a href="#leadership" data-en="Mentors" data-mr="मार्गदर्शक">मार्गदर्शक</a>
-                        <a href="#academics" data-en="Courses" data-mr="कोर्सेस">कोर्सेस</a>
-                        <a href="#video-gallery" data-en="Gallery" data-mr="गॅलरी">गॅलरी</a>
+
+                        <!-- कोर्सेस सब-मेनू -->
+                        <div class="dropdown" onclick="this.classList.toggle('open')">
+                            <a href="javascript:void(0)" data-en="Courses ▾" data-mr="कोर्सेस ▾">कोर्सेस ▾</a>
+                            <div class="dropdown-content">
+                                <a href="#academics" data-en="🎨 Pre-Primary (PG - Sr.KG)" data-mr="🎨 पूर्व-प्राथमिक (PG - Sr.KG)">🎨 पूर्व-प्राथमिक (PG - Sr.KG)</a>
+                                <a href="#academics" data-en="📚 Coaching (1st to 10th)" data-mr="📚 कोचिंग (१ ली ते १० वी)">📚 कोचिंग (१ ली ते १० वी)</a>
+                                <a href="#academics" data-en="🏆 Competitive Exams" data-mr="🏆 स्पर्धा परीक्षा मार्गदर्शन">🏆 स्पर्धा परीक्षा मार्गदर्शन</a>
+                            </div>
+                        </div>
+
+                        <!-- गॅलरी सब-मेनू -->
+                        <div class="dropdown" onclick="this.classList.toggle('open')">
+                            <a href="javascript:void(0)" data-en="Gallery ▾" data-mr="गॅलरी ▾">गॅलरी ▾</a>
+                            <div class="dropdown-content">
+                                <a href="#gallery" data-en="📸 Photo Gallery" data-mr="📸 फोटो गॅलरी">📸 फोटो गॅलरी</a>
+                                <a href="#video-gallery" data-en="🎬 Video Gallery" data-mr="🎬 व्हिडिओ गॅलरी">🎬 व्हिडिओ गॅलरी</a>
+                            </div>
+                        </div>
+
+                        <!-- अधिक (Future Development Sub-Menu) -->
+                        <div class="dropdown" onclick="this.classList.toggle('open')">
+                            <a href="javascript:void(0)" data-en="More ▾" data-mr="अधिक ▾">अधिक ▾</a>
+                            <div class="dropdown-content">
+                                <a href="#timings" data-en="✍️ Study Methodology" data-mr="✍️ अभ्यास पद्धती">✍️ अभ्यास पद्धती</a>
+                                <a href="#results" data-en="🌟 Results & Reviews" data-mr="🌟 निकाल व अभिप्राय">🌟 निकाल व अभिप्राय</a>
+                                <a href="#contact" data-en="📍 Branch 1 & 2 Address" data-mr="📍 शाखा १ व २ पत्ते">📍 शाखा १ व २ पत्ते</a>
+                            </div>
+                        </div>
+
                         <a onclick="openEnquiry()" class="btn-nav" data-en="Enquire" data-mr="चौकशी करा">चौकशी करा</a>
                     </div>
                     <div class="lang-switch">
@@ -307,6 +367,7 @@
             </div>
         </nav>
     </div>
+
 
         <div id="home" class="hero">
         <!-- 5D तरंगते काचेचे कार्ड्स (Floating 3D Glass Badges) -->
